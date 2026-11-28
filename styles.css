@@ -16,8 +16,8 @@
 /* Hallmark · answered F18 · every slot already holds the owner's own files (workbook crops, deck slides, his portrait), and the app-demo slot holds a built sample a screen recording will replace, so no slot script is loaded */
 /* Hallmark · hero-review: in-thread · fix · 1 finding · 1 resolved (the preview crop kept the dashboard's margin) */
 /* Hallmark · finish-review: in-thread · fix · 4 findings · 2 resolved 2 to the owner · gap: none · resolved: the "View all work" link under the index and the Upwork trust line in the hero, both kept from the old page · to the owner: the walkthrough video's poster frame is still in the old reel look; on a touch screen the preview shows the first build, and tapping a row opens that build */
-@import url("./tokens.css?v=20261128c");
-@import url("./base.css?v=20261128c");
+@import url("./tokens.css?v=20261128d");
+@import url("./base.css?v=20261128d");
 
 /* ===== Page ===== */
 html { scroll-padding-top: calc(var(--nav-height) + var(--bar-height) + var(--space-md)); }
@@ -300,7 +300,7 @@ main { display: block; }
 .build-pager__count { font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--color-muted); white-space: nowrap; }
 .build-switcher { display: flex; align-items: center; gap: var(--space-sm); }
 .build-switcher-label { font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; }
-.build-select { min-height: 44px; min-width: 280px; padding: 0 var(--space-2xl) 0 var(--space-md); border: 1px solid var(--color-edge); border-radius: var(--radius-card); background-color: var(--color-paper); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; color: var(--color-ink); font: 400 var(--text-sm)/1.2 var(--font-body); appearance: none; cursor: pointer; }
+.build-select { min-height: 44px; min-width: 280px; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; padding: 0 var(--space-2xl) 0 var(--space-md); border: 1px solid var(--color-edge); border-radius: var(--radius-card); background-color: var(--color-paper); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; color: var(--color-ink); font: 400 var(--text-sm)/1.2 var(--font-body); appearance: none; cursor: pointer; }
 .build-select:hover { border-color: var(--color-ink-2); }
 .build-select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .build-select:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -332,14 +332,15 @@ main { display: block; }
 .stats-caption { margin: var(--space-sm) 0 var(--space-2xl); font-size: var(--text-sm); color: var(--color-muted); }
 .stats-grid { border-bottom: 1px solid var(--color-rule); }
 .build-showcase { display: block; }
-.view-tabs { display: flex; gap: var(--space-2xs); overflow-x: auto; scrollbar-width: thin; margin-bottom: var(--space-lg); border-bottom: 1px solid var(--color-rule); }
-.view-tab { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: 0 var(--space-md); margin-bottom: calc(-1 * var(--rule-hair)); border: 0; border-bottom: 2px solid transparent; background: none; color: var(--color-ink-2); font: 600 var(--text-sm)/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.view-tabs { --tab-h: 44px; display: flex; flex-wrap: wrap; gap: 0 var(--space-2xs); margin-bottom: var(--space-lg); background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--tab-h) - 1px), var(--color-rule) calc(var(--tab-h) - 1px) var(--tab-h)); }
+.view-tabs--deck { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.view-tab { display: inline-flex; align-items: center; flex-shrink: 0; min-height: var(--tab-h, 44px); padding: 0 var(--space-md); border: 0; border-bottom: 2px solid transparent; background: none; color: var(--color-ink-2); font: 600 var(--text-sm)/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
 .view-tab:hover { color: var(--color-ink); border-bottom-color: var(--color-rule); }
 .view-tab:active { color: var(--color-ink); }
 .view-tab[aria-selected="true"], .view-tab[aria-current="true"] { color: var(--color-ink); border-bottom-color: var(--color-accent); }
 .view-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .view-tab--num { justify-content: center; font-family: var(--font-outlier); font-weight: 400; font-variant-numeric: tabular-nums; }
-.deck-jump .view-tab--num { flex: 1 1 0; padding: 0 var(--space-xs); }
+.deck-jump .view-tab--num { flex: 1 1 0; padding: 0 var(--space-2xs); }
 .preview-figure { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "shot shot shot" "label howto zoom" "cap cap cap"; column-gap: var(--space-sm); }
 .app-frame, .app-frame__bar { display: contents; }
 .app-frame__body { grid-area: shot; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-card); background: var(--color-paper); }
@@ -415,8 +416,16 @@ main { display: block; }
 @media (max-width: 85rem) {
   .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 70rem) {
+  .build-nav .build-switcher-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .build-nav .build-switcher { min-width: 0; }
+  .build-nav .build-select { min-width: 12rem; }
+}
 @media (max-width: 60rem) {
   .nav-links { display: none; }
+  .build-nav .build-switcher { display: none; }
+  .build-switcher--below { display: flex; flex-wrap: wrap; margin-bottom: var(--space-xl); }
+  .build-switcher--below .build-select { flex: 1 1 16rem; min-width: 0; }
   .menu-toggle { display: inline-grid; }
   .nav-cta { margin-left: auto; }
   .hero__head, .hero__aside, .hero__index, .hero__preview { grid-column: 1 / -1; }
@@ -456,9 +465,6 @@ main { display: block; }
   .howto-dialog__chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
-  .build-nav .build-switcher { display: none; }
-  .build-switcher--below { display: flex; flex-wrap: wrap; margin-bottom: var(--space-xl); }
-  .build-switcher--below .build-select { flex: 1; min-width: 0; }
   .build-back__long { display: none; }
   .build-pager__lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .build-pager__link { padding: 0 var(--space-sm); }
@@ -468,6 +474,7 @@ main { display: block; }
 }
 @media (max-width: 40rem) {
   .nav .nav-cta > .btn-primary { display: none; }
+  .view-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
   .hero { padding-block: var(--space-xl) var(--space-2xl); }
   .rows li { grid-template-columns: minmax(0, 1fr); }
   .app-sample { padding: var(--space-md); }
@@ -490,6 +497,7 @@ main { display: block; }
   .howto-dialog__chapters { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 345px) {
+  .nav-inner { gap: var(--space-sm); }
   .build-pager__count { display: none; }
   .brand { font-size: var(--text-sm); }
 }
