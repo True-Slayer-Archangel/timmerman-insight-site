@@ -64,7 +64,7 @@ var works = [
     howto: {
       video: 'assets/operational-finance-control/how-to-use.mp4',
       poster: 'assets/operational-finance-control/how-to-use-poster.webp',
-      length: '2:32',
+      length: '2:42',
       chapters: [
         [0, 'What it shows'],
         [24, 'Assumptions'],
@@ -73,7 +73,7 @@ var works = [
         [72.3, 'Step 3: new campaigns'],
         [83.4, 'Step 4: as of date and Checks'],
         [99.9, 'Step 5: the Dashboard'],
-        [130.5, 'Cash and Forecast']
+        [134.4, 'Cash and Forecast']
       ]
     },
     href: 'operational-finance-control.html',
@@ -87,6 +87,22 @@ var works = [
     title: 'Job Costing and Profitability Tracker',
     category: 'dashboard',
     image: 'assets/job-costing/cover.webp',
+    howto: {
+      video: 'assets/job-costing/how-to-use.mp4',
+      poster: 'assets/job-costing/how-to-use-poster.webp',
+      length: '2:59',
+      chapters: [
+        [0, 'What it shows'],
+        [25.2, 'Assumptions and Mappings'],
+        [43.5, 'Step 1: paste the job export'],
+        [58.8, 'Step 2: paste the invoice and cost exports'],
+        [74.1, 'Step 3: as of date'],
+        [85.2, 'Step 4: Checks'],
+        [101.1, 'Step 5: the Dashboard'],
+        [138, 'WIP actions and Job Detail'],
+        [158.1, 'Profitability']
+      ]
+    },
     href: 'job-costing.html',
     blurb: 'Turns job, invoice, and cost exports into a WIP schedule with percent complete, earned revenue, over and under billing, receivables, and projected margin for every job. A filtered dashboard, a drill down for any job, and 30 checks sit on top.',
     tags: ['Excel', 'Google Sheets', 'WIP schedule', 'Job costing'],
@@ -136,7 +152,7 @@ var works = [
     howto: {
       video: 'assets/budget-vs-actuals/how-to-use.mp4',
       poster: 'assets/budget-vs-actuals/how-to-use-poster.webp',
-      length: '2:29',
+      length: '2:32',
       chapters: [
         [0, 'What it shows'],
         [26.1, 'Assumptions and Mappings'],

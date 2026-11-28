@@ -16,8 +16,8 @@
 /* Hallmark · answered F18 · every slot already holds the owner's own files (workbook crops, deck slides, his portrait), and the app-demo slot holds a built sample a screen recording will replace, so no slot script is loaded */
 /* Hallmark · hero-review: in-thread · fix · 1 finding · 1 resolved (the preview crop kept the dashboard's margin) */
 /* Hallmark · finish-review: in-thread · fix · 4 findings · 2 resolved 2 to the owner · gap: none · resolved: the "View all work" link under the index and the Upwork trust line in the hero, both kept from the old page · to the owner: the walkthrough video's poster frame is still in the old reel look; on a touch screen the preview shows the first build, and tapping a row opens that build */
-@import url("./tokens.css?v=20261128d");
-@import url("./base.css?v=20261128d");
+@import url("./tokens.css?v=20261128e");
+@import url("./base.css?v=20261128e");
 
 /* ===== Page ===== */
 html { scroll-padding-top: calc(var(--nav-height) + var(--bar-height) + var(--space-md)); }
