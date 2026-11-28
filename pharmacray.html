@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){
-  var stored = localStorage.getItem('theme');
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch (e) {}
   var dark = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   if (dark) document.documentElement.setAttribute('data-theme', 'dark');
 })();
@@ -19,24 +20,24 @@
 <meta property="og:image" content="https://timmermaninsight.com/assets/og-default.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://timmermaninsight.com/assets/og-default.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2334C29E'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EOT%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261119b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2300536E'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EOT%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261128c">
 </head>
 <body class="detail-page">
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
-  <div class="wrap nav-inner">
+  <div class="container nav-inner">
     <div class="nav-lead">
-      <a href="index.html" class="brand"><span class="mark">OT</span> Omari Timmerman</a>
+      <a href="index.html" class="brand" aria-label="Omari Timmerman, home"><span class="mark" aria-hidden="true">OT</span> Omari Timmerman</a>
       <div class="nav-build-switcher">
         <label for="build-select-nav" class="visually-hidden">Other sample builds</label>
         <select id="build-select-nav" class="build-select" data-build-select aria-label="Switch to another sample build"></select>
       </div>
     </div>
-    <nav class="nav-links" aria-label="Portfolio sections">
+    <nav class="nav-links" aria-label="Site">
       <a href="index.html#services">Services</a>
       <a href="work.html">Work</a>
       <a href="index.html#about">About</a>
@@ -51,111 +52,143 @@
   </div>
 </header>
 
-<main>
+<main id="main">
+    <nav class="build-nav" aria-label="Sample builds">
+    <a href="work.html" class="btn btn-ghost build-back"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to <span class="build-back__long">selected </span>work</span></a>
+    <div class="build-pager" role="group" aria-label="Move between builds">
+      <a class="build-pager__link" href="job-costing.html" title="Job Costing and Profitability Tracker" aria-label="Previous build: Job Costing and Profitability Tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="build-pager__lbl">Previous</span></a>
+      <span class="build-pager__count">3 of 7</span>
+      <a class="build-pager__link" href="multifamily-value-add.html" title="Multifamily Value Add Acquisition Model" aria-label="Next build: Multifamily Value Add Acquisition Model"><span class="build-pager__lbl">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
+    </div>
+    <div class="build-switcher">
+      <label for="build-select-top" class="build-switcher-label">Other sample builds</label>
+      <select id="build-select-top" class="build-select" data-build-select aria-label="Switch to another sample build"></select>
+    </div>
+  </nav>
   <section class="detail-hero">
-    <div class="wrap">
-      <div class="build-nav reveal">
-        <a href="work.html" class="btn btn-ghost build-back"><span>&larr; Back to <span class="build-back__long">selected </span>work</span></a>
-        <nav class="build-pager" aria-label="Move between builds">
-          <a class="build-pager__link" href="job-costing.html" title="Job Costing and Profitability Tracker" aria-label="Previous build: Job Costing and Profitability Tracker">&larr;<span class="build-pager__lbl">Previous</span></a>
-          <span class="build-pager__count">3 of 7</span>
-          <a class="build-pager__link" href="multifamily-value-add.html" title="Multifamily Value Add Acquisition Model" aria-label="Next build: Multifamily Value Add Acquisition Model"><span class="build-pager__lbl">Next</span>&rarr;</a>
-        </nav>
-        <div class="build-switcher">
-          <label for="build-select-top" class="build-switcher-label">Other sample builds</label>
-          <select id="build-select-top" class="build-select" data-build-select aria-label="Switch to another sample build"></select>
-        </div>
-      </div>
+    <div class="container">
       <div class="build-switcher build-switcher--below">
         <label for="build-select-below" class="build-switcher-label">Other sample builds</label>
         <select id="build-select-below" class="build-select" data-build-select aria-label="Switch to another sample build"></select>
       </div>
-
-      <header class="build-header reveal">
-        <span class="eyebrow">Sample build</span>
-        <h1>PharmaCray Retail Pharmacy Analytics</h1>
-        <p class="summary">A fourteen tab Excel workbook, with a Google Sheets version, for an independent retail pharmacy. It scores twenty measures against their targets for any month, from net margin after DIR to star adherence, and shows what each PBM really pays, when the counter is busy, what to reorder, and which patients to call. 25 built in checks sit underneath.</p>
-        <div class="chips">
-          <span class="chip">Excel</span>
-          <span class="chip">Google Sheets</span>
-          <span class="chip">Pharmacy KPIs</span>
-          <span class="chip">DIR and reimbursement</span>
-        </div>
-      </header>
-
-      <div class="build-showcase">
-        <div class="build-showcase-main">
-          <div class="view-tabs" id="view-tabs" role="tablist" aria-label="Build views" hidden></div>
-          <figure class="preview-figure">
-            <div class="app-frame">
-              <div class="app-frame__bar">
-                <span class="app-frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="app-frame__label" id="app-frame-label">Microsoft Excel</span>
-              </div>
-              <div class="app-frame__body">
-                <img id="preview-img" src="assets/pharmacray/01-scorecard.webp" alt="PharmaCray pharmacy scorecard preview" loading="eager" decoding="async">
-              </div>
-            </div>
-            <figcaption class="preview-caption" id="preview-caption">Scorecard · month picker · twenty measures in four panels · status, change on the month before, and trend</figcaption>
-          </figure>
-
-          <div class="build-desc build-desc--under-preview">
-            <p>PharmaCray models an independent retail pharmacy. Five inputs go in: claims from the pharmacy system, one row per script sent to a PBM, the daily till summary, timesheet hours, the stock count, and the monthly adherence report. Every claim's status, picked up, in the bin, returned to stock, or rejected, is worked out from its dates against the as of date, and a script counts as revenue only once it's picked up. Net margin then takes off the drug cost and the DIR each PBM claws back later.</p>
-            <p>The Scorecard puts twenty measures in four equal panels: reimbursement and margin, workflow and front store, inventory and purchasing, and patients and adherence. Each shows the month in view against its aim, a Clear, Watch, or Act status, the change on the month before in words, and a trend over the last 13 weeks, or over the last three adherence reports. A month picker drives every view, and a line at the top names what to act on first.</p>
-            <p>Reimbursement breaks the month down by PBM: revenue, drug cost, DIR, net margin a script, rejections, brand claims underwater after DIR, and what each PBM still owes, with a weekly chart of margin and DIR and the drugs that lost the most. Workflow shows scripts a pharmacist hour and turnaround by week, a heatmap of the busy hours, and front store sales by category. Inventory covers stock value and turns by class, dead stock, lines to reorder, and the preferred wholesaler. Adherence shows each star measure as the share of patients at a PDC of 80% or more, MedSync patients against the rest, how new patients start, and the patients to call, lowest PDC first.</p>
-            <p>A Checks tab runs 25 tests on every refresh, from reconciliations that must read zero, such as net margin by PBM against the month's net margin, to data quality counts like claims filled outside store hours, a PBM missing from Assumptions, or a day with fills and no labor row. PharmaCray Pharmacy is fictional and every figure is illustrative. The data runs from April to June 2026: in June, 12 of the 20 measures are clear, and brand claims underwater, turnaround, and statin adherence need action. Set the as of date back and every view shows the pharmacy as it stood then.</p>
+      <div class="build-top">
+        <header class="build-header reveal">
+          <h1>PharmaCray Retail Pharmacy Analytics</h1>
+          <p class="summary">A fourteen tab Excel workbook, with a Google Sheets version, for an independent retail pharmacy. It scores twenty measures against their targets for any month, from net margin after DIR to star adherence, and shows what each PBM really pays, when the counter is busy, what to reorder, and which patients to call. 25 built in checks sit underneath.</p>
+          <div class="chips">
+            <span class="chip">Excel</span>
+            <span class="chip">Google Sheets</span>
+            <span class="chip">Pharmacy KPIs</span>
+            <span class="chip">DIR and reimbursement</span>
           </div>
-        </div>
-
+        </header>
         <aside class="build-rail" aria-label="Build details">
-          <section class="rail-block rail-platforms" id="rail-platforms" hidden>
-            <h2 class="rail-heading">Open this dashboard</h2>
+          <div class="rail-block rail-platforms" id="rail-platforms" role="group" aria-labelledby="platforms-heading" hidden>
+            <p class="rail-heading" id="platforms-heading">Open this dashboard</p>
             <div class="platform-links" id="platform-links"></div>
-          </section>
-          <section class="rail-block rail-spec" aria-labelledby="spec-heading">
-            <h2 class="rail-heading" id="spec-heading">What is inside</h2>
-            <dl class="spec-card" id="spec-card"></dl>
-          </section>
+          </div>
+
           <div class="rail-cta">
-            <a class="btn btn-primary" href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Hire on Upwork <span class="btn-arrow">&rarr;</span></a>
+            <a class="btn btn-primary" href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Hire on Upwork</a>
             <a class="btn btn-ghost" href="mailto:Omari@timmermaninsight.com?subject=Project%20inquiry">Email me</a>
           </div>
         </aside>
       </div>
     </div>
   </section>
+  <section class="build-viewer" aria-label="The workbook, view by view">
+    <div class="container">
+      <div class="build-showcase">
+        <div class="build-showcase-main">
+          <div class="view-tabs" id="view-tabs" role="tablist" aria-label="Build views" hidden></div>
+          <figure class="preview-figure">
+            <div class="app-frame">
+              <div class="app-frame__body">
+                <img id="preview-img" src="assets/pharmacray/01-scorecard.webp" alt="PharmaCray pharmacy scorecard preview" loading="eager" decoding="async">
+              </div>
+              <div class="app-frame__bar">
+                <span class="app-frame__label" id="app-frame-label">Microsoft Excel</span>
+              </div>
+            </div>
+            <figcaption class="preview-caption" id="preview-caption">Scorecard: month picker, twenty measures in four panels, status, change on the month before, and trend</figcaption>
+          </figure>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <section class="build-about" aria-labelledby="spec-heading">
+    <div class="container build-body">
+      <h2 class="build-about__head" id="spec-heading">What is inside</h2>
+      <div class="build-desc">
+        <p>PharmaCray models an independent retail pharmacy. Five inputs go in: claims from the pharmacy system, one row per script sent to a PBM, the daily till summary, timesheet hours, the stock count, and the monthly adherence report. Every claim’s status, picked up, in the bin, returned to stock, or rejected, is worked out from its dates against the as of date, and a script counts as revenue only once it’s picked up. Net margin then takes off the drug cost and the DIR each PBM claws back later.</p>
+        <p>The Scorecard puts twenty measures in four equal panels: reimbursement and margin, workflow and front store, inventory and purchasing, and patients and adherence. Each shows the month in view against its aim, a Clear, Watch, or Act status, the change on the month before in words, and a trend over the last 13 weeks, or over the last three adherence reports. A month picker drives every view, and a line at the top names what to act on first.</p>
+        <p>Reimbursement breaks the month down by PBM: revenue, drug cost, DIR, net margin a script, rejections, brand claims underwater after DIR, and what each PBM still owes, with a weekly chart of margin and DIR and the drugs that lost the most. Workflow shows scripts a pharmacist hour and turnaround by week, a heatmap of the busy hours, and front store sales by category. Inventory covers stock value and turns by class, dead stock, lines to reorder, and the preferred wholesaler. Adherence shows each star measure as the share of patients at a PDC of 80% or more, MedSync patients against the rest, how new patients start, and the patients to call, lowest PDC first.</p>
+        <p>A Checks tab runs 25 tests on every refresh, from reconciliations that must read zero, such as net margin by PBM against the month’s net margin, to data quality counts like claims filled outside store hours, a PBM missing from Assumptions, or a day with fills and no labor row. PharmaCray Pharmacy is fictional and every figure is illustrative. The data runs from April to June 2026: in June, 12 of the 20 measures are clear, and brand claims underwater, turnaround, and statin adherence need action. Set the as of date back and every view shows the pharmacy as it stood then.</p>
+      </div>
+      <section class="rail-block rail-spec" aria-labelledby="spec-heading">
+        <dl class="spec-card" id="spec-card"></dl>
+      </section>
+    </div>
+  </section>
+  
   <section class="build-next">
-    <div class="wrap build-next__inner">
-      <a class="build-next__link" href="multifamily-value-add.html"><span class="build-next__label">Next build</span><span class="build-next__title">Multifamily Value Add Acquisition Model &rarr;</span></a>
+    <div class="container build-next__inner">
+      <a class="build-next__link" href="multifamily-value-add.html"><span class="build-next__label">Next build</span><span class="build-next__title">Multifamily Value Add Acquisition Model<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span><span class="build-next__shot" data-slot="next-build" data-kind="product"><img src="assets/multifamily-value-add/cover.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"></span></a>
       <div class="build-next__cta">
-        <a class="btn btn-primary" href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Hire on Upwork <span class="btn-arrow">&rarr;</span></a>
+        <a class="btn btn-primary" href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Hire on Upwork</a>
         <a class="btn btn-ghost" href="mailto:Omari@timmermaninsight.com?subject=Project%20inquiry">Email me</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div>
-      <div class="foot-brand"><span class="mark mark--foot">OT</span> Omari Timmerman</div>
-      <div class="foot-meta" style="margin-top:8px">FP&amp;A &amp; Spreadsheet Automation</div>
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div class="foot-about">
+      <a href="index.html" class="foot-brand" aria-label="Omari Timmerman, home"><span class="mark mark--foot" aria-hidden="true">OT</span> Omari Timmerman</a>
+      <p class="foot-meta">FP&amp;A &amp; Spreadsheet Automation</p>
     </div>
-    <nav class="foot-links" aria-label="External links">
-      <a href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Upwork</a>
-      <a href="https://www.linkedin.com/in/omari-timmerman-9a36b9190" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:Omari@timmermaninsight.com">Email</a>
+    <nav class="foot-col foot-col--wide" aria-label="Sample builds">
+      <p class="foot-head">Sample builds</p>
+      <ul>
+          <li><a href="operational-finance-control.html">Operational Finance Control Tower</a></li>
+          <li><a href="job-costing.html">Job Costing and Profitability Tracker</a></li>
+          <li><a href="pharmacray.html">PharmaCray Retail Pharmacy Analytics</a></li>
+          <li><a href="multifamily-value-add.html">Multifamily Value Add Acquisition Model</a></li>
+          <li><a href="saas-model.html">3 Statement SaaS Financial Model</a></li>
+          <li><a href="budget-vs-actuals.html">Budget vs Actuals Tracker</a></li>
+          <li><a href="automated-report-system.html">Automated Monthly Report System</a></li>
+      </ul>
     </nav>
-    <div class="foot-meta">&copy; 2026 Omari Timmerman</div>
+    <nav class="foot-col" aria-label="More work">
+      <p class="foot-head">More</p>
+      <ul>
+          <li><a href="work.html">All work</a></li>
+          <li><a href="capabilities-deck.html">Capabilities deck</a></li>
+          <li><a href="job-costing-deck.html">Job Costing deck</a></li>
+          <li><a href="builds/multifamily-memorandum/">Investment memo</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col foot-links" aria-label="Contact">
+      <p class="foot-head">Contact</p>
+      <ul>
+          <li><a href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Upwork</a></li>
+          <li><a href="https://www.linkedin.com/in/omari-timmerman-9a36b9190" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:Omari@timmermaninsight.com">Email</a></li>
+      </ul>
+    </nav>
+    <div class="foot-legal foot-meta"><span>&copy; 2026 Omari Timmerman</span><span>Omari@timmermaninsight.com</span></div>
   </div>
 </footer>
 
-<script src="theme.js?v=20261119b"></script>
-<script src="reveal.js?v=20261119b"></script>
-<script src="works.js?v=20261119b"></script>
-<script src="build-nav.js?v=20261119b"></script>
-<script src="platforms.js?v=20261119b"></script>
-<script src="build-detail.js?v=20261119b"></script>
+<script src="theme.js?v=20261128c"></script>
+<script src="reveal.js?v=20261128c"></script>
+<script src="works.js?v=20261128c"></script>
+<script src="build-nav.js?v=20261128c"></script>
+<script src="platforms.js?v=20261128c"></script>
+<script src="build-detail.js?v=20261128c"></script>
 <script>
   initBuildNav('pharmacray.html');
   initDetailNavScroll();
@@ -171,7 +204,7 @@
       { name: 'Checks', img: 'assets/pharmacray/07-checks.webp', caption: 'Checks · 25 reconciliation, data quality, and capacity tests · each failure says where to look', alt: 'Checks tab listing 25 reconciliation, data quality, and capacity tests, all passing, with a fix for each and information lines' },
       { name: 'Assumptions', img: 'assets/pharmacray/08-assumptions.webp', caption: 'Assumptions · as of date · rules · store hours · PBMs and DIR rates · twenty targets · lists', alt: 'Assumptions tab with the pharmacy, data start, as of date, rules, store hours, PBMs with DIR rates and days to pay, twenty targets with aims and act lines, and the wholesaler, star measure, and drug class lists' },
       { name: 'Rx Claims', img: 'assets/pharmacray/09-rx-claims.webp', caption: 'Rx Claims · one row per claim · status, revenue, DIR, and net margin worked out from the dates', alt: 'Rx Claims tab with pasted claims in blue input cells and the status, month, week, 30 day equivalents, revenue, DIR, and net margin worked out to the right' },
-      { name: 'Patients', img: 'assets/pharmacray/10-patients.webp', caption: 'Patients · the monthly adherence report · PDC at each month end · first fills · patients to call', alt: 'Patients tab with each patient\'s star measure, MedSync flag, and PDC at each month end, with the PDC in view, adherence, new patients, first fills, and call order worked out' }
+      { name: 'Patients', img: 'assets/pharmacray/10-patients.webp', caption: 'Patients · the monthly adherence report · PDC at each month end · first fills · patients to call', alt: 'Patients tab with each patient’s star measure, MedSync flag, and PDC at each month end, with the PDC in view, adherence, new patients, first fills, and call order worked out' }
     ],
     platforms: [
       { name: 'Excel',         url: 'https://timmermaninsights-my.sharepoint.com/:x:/g/personal/omari_timmermaninsight_com/IQCxAD5aP4iQTbg2B25w-0dKAfgwJjo3l29uqLge8FACZrY?e=hTgnpP' },

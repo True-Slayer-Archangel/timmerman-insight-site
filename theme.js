@@ -6,14 +6,15 @@
     return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
+  function remember(theme) {
+    // Storage can be blocked; the switch still works for this visit.
+    try { localStorage.setItem('theme', theme); } catch (e) {}
+  }
+
   function applyTheme(theme) {
-    if (theme === 'dark') {
-      root.setAttribute('data-theme', 'dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.removeAttribute('data-theme');
-      localStorage.setItem('theme', 'light');
-    }
+    if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+    else root.removeAttribute('data-theme');
+    remember(theme);
     updateToggle(theme);
   }
 

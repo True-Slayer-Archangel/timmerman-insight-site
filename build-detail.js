@@ -69,6 +69,8 @@ function renderDeckGallery(slides) {
     var figure = document.createElement('figure');
     figure.className = 'deck-slide';
     figure.id = slideId;
+    figure.setAttribute('data-slot', 'slide-' + slide.id);
+    figure.setAttribute('data-kind', 'product');
 
     var img = document.createElement('img');
     img.src = slide.img;
@@ -137,7 +139,7 @@ function renderInteractiveCta(work) {
   link.className = 'btn btn-ghost';
   link.href = work.interactiveUrl.trim();
   link.setAttribute('data-interactive-cta', '');
-  link.innerHTML = (work.interactiveText || getInteractiveButtonText(work)) + ' <span class="btn-arrow">&rarr;</span>';
+  link.textContent = work.interactiveText || getInteractiveButtonText(work);
   cta.insertBefore(link, cta.firstChild);
 }
 
@@ -146,9 +148,20 @@ function initInteractiveCta() {
   renderInteractiveCta(getWorkForCurrentPage());
 }
 
+// Captions are written "Tab · detail · detail" in the page data. On the page the tab name leads in a heavier
+// weight and the details follow as a list, so no row of middle dots shows.
 function formatCaption(text) {
   if (!text) return '';
-  return String(text).replace(/\s*\/\/\s*/g, ' · ').replace(/\s+/g, ' ').trim();
+  var parts = String(text).replace(/\s*\/\/\s*/g, ' · ').replace(/\s+/g, ' ').trim().split(/\s+·\s+/);
+  if (parts.length < 2) return parts[0];
+  return parts[0] + ': ' + parts.slice(1).join(', ');
+}
+
+function captionHtml(text) {
+  var plain = formatCaption(text);
+  var i = plain.indexOf(': ');
+  if (i < 0) return howtoEscape(plain);
+  return '<span class="preview-caption__tab">' + howtoEscape(plain.slice(0, i)) + '</span>: ' + howtoEscape(plain.slice(i + 2));
 }
 
 function initViewTabs(views) {
@@ -202,7 +215,7 @@ function initViewTabs(views) {
     if (view.video) showVideo(view);
     else showImage(view);
     syncPreviewZoom(!view.video);
-    if (caption) caption.textContent = formatCaption(view.caption || '');
+    if (caption) caption.innerHTML = captionHtml(view.caption || '');
   }
 
   applyView(views[0]);

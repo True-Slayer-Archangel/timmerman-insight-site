@@ -5,3 +5,7 @@ package-lock.json
 .railwayignore
 desktop.ini
 assets/_png-source/
+
+# Hallmark working files and the locked system stay out of the published site
+.hallmark/
+design.md

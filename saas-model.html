@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){
-  var stored = localStorage.getItem('theme');
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch (e) {}
   var dark = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   if (dark) document.documentElement.setAttribute('data-theme', 'dark');
 })();
@@ -19,20 +20,18 @@
 <meta property="og:image" content="https://timmermaninsight.com/assets/og-default.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://timmermaninsight.com/assets/og-default.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2334C29E'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EOT%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261119b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2300536E'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EOT%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261128c">
 </head>
 <body class="detail-page">
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <div class="nav-lead">
-      <a href="index.html" class="brand"><span class="mark">OT</span> Omari Timmerman</a>
-    </div>
-    <nav class="nav-links" aria-label="Portfolio sections">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand" aria-label="Omari Timmerman, home"><span class="mark" aria-hidden="true">OT</span> Omari Timmerman</a>
+    <nav class="nav-links" aria-label="Site">
       <a href="index.html#services">Services</a>
       <a href="work.html">Work</a>
       <a href="index.html#about">About</a>
@@ -47,42 +46,53 @@
   </div>
 </header>
 
-<main>
+<main id="main">
+    <nav class="build-nav" aria-label="Sample builds">
+    <a href="work.html" class="btn btn-ghost build-back"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to <span class="build-back__long">selected </span>work</span></a>
+    <div class="build-pager" role="group" aria-label="Move between builds">
+      <a class="build-pager__link" href="multifamily-value-add.html" title="Multifamily Value Add Acquisition Model" aria-label="Previous build: Multifamily Value Add Acquisition Model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="build-pager__lbl">Previous</span></a>
+      <span class="build-pager__count">5 of 7</span>
+      <a class="build-pager__link" href="budget-vs-actuals.html" title="Budget vs Actuals Tracker" aria-label="Next build: Budget vs Actuals Tracker"><span class="build-pager__lbl">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
+    </div>
+    <div class="build-switcher">
+      <label for="build-select-top" class="build-switcher-label">Other sample builds</label>
+      <select id="build-select-top" class="build-select" data-build-select aria-label="Switch to another sample build"></select>
+    </div>
+  </nav>
   <section class="detail-hero">
-    <div class="wrap">
-      <div class="build-nav reveal">
-        <a href="work.html" class="btn btn-ghost build-back"><span>&larr; Back to <span class="build-back__long">selected </span>work</span></a>
-        <nav class="build-pager" aria-label="Move between builds">
-          <a class="build-pager__link" href="multifamily-value-add.html" title="Multifamily Value Add Acquisition Model" aria-label="Previous build: Multifamily Value Add Acquisition Model">&larr;<span class="build-pager__lbl">Previous</span></a>
-          <span class="build-pager__count">5 of 7</span>
-          <a class="build-pager__link" href="budget-vs-actuals.html" title="Budget vs Actuals Tracker" aria-label="Next build: Budget vs Actuals Tracker"><span class="build-pager__lbl">Next</span>&rarr;</a>
-        </nav>
-        <div class="build-switcher">
-          <label for="build-select-top" class="build-switcher-label">Other sample builds</label>
-          <select id="build-select-top" class="build-select" data-build-select aria-label="Switch to another sample build"></select>
-        </div>
-      </div>
+    <div class="container">
       <div class="build-switcher build-switcher--below">
         <label for="build-select-below" class="build-switcher-label">Other sample builds</label>
         <select id="build-select-below" class="build-select" data-build-select aria-label="Switch to another sample build"></select>
       </div>
+      <div class="build-top">
+        <header class="build-header reveal">
+          <h1>3 Statement SaaS Financial Model</h1>
+          <p class="summary">A fifteen tab Excel workbook, with a Google Sheets version, that plans a SaaS company month by month from its own books to December 2029. Self serve and sales led ARR come from their drivers, the income statement, balance sheet, and cash flow are linked and balance every month, and Base, Downside, and Upside run side by side. A driver tree shows where each year’s ARR comes from, and 21 built in checks sit underneath.</p>
+          <div class="chips">
+            <span class="chip">Excel</span>
+            <span class="chip">Google Sheets</span>
+            <span class="chip">SaaS metrics</span>
+            <span class="chip">Scenarios</span>
+          </div>
+        </header>
+        <aside class="build-rail" aria-label="Build details">
+          <div class="rail-block rail-platforms" id="rail-platforms" role="group" aria-labelledby="platforms-heading" hidden>
+            <p class="rail-heading" id="platforms-heading">Open this dashboard</p>
+            <div class="platform-links" id="platform-links"></div>
+          </div>
 
-      <header class="build-header reveal">
-        <span class="eyebrow">Sample build</span>
-        <h1>3 Statement SaaS Financial Model</h1>
-        <p class="summary">A fifteen tab Excel workbook, with a Google Sheets version, that plans a SaaS company month by month from its own books to December 2029. Self serve and sales led ARR come from their drivers, the income statement, balance sheet, and cash flow are linked and balance every month, and Base, Downside, and Upside run side by side. A driver tree shows where each year's ARR comes from, and 21 built in checks sit underneath.</p>
-        <div class="chips">
-          <span class="chip">Excel</span>
-          <span class="chip">Google Sheets</span>
-          <span class="chip">SaaS metrics</span>
-          <span class="chip">Scenarios</span>
-        </div>
-      </header>
-
-      <div class="stats-intro reveal">
-        <span class="eyebrow outputs-label">Illustrative sample outputs from the bundled model</span>
+          <div class="rail-cta">
+            <a class="btn btn-primary" href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Hire on Upwork</a>
+            <a class="btn btn-ghost" href="mailto:Omari@timmermaninsight.com?subject=Project%20inquiry">Email me</a>
+          </div>
+        </aside>
       </div>
-      <div class="stats-grid reveal" role="group" aria-label="Sample outputs" style="margin-top:28px">
+    </div>
+  </section>
+  <section class="build-viewer" aria-label="The workbook, view by view">
+    <div class="container">
+      <div class="stats-grid reveal" role="group" aria-label="Sample outputs">
         <div class="stat">
           <div class="num">$4.29M</div>
           <div class="lab">ARR at June 2026, from the books</div>
@@ -116,80 +126,98 @@
           <div class="lab">Below the $1M cash floor in Downside</div>
         </div>
       </div>
-
+      <p class="stats-caption">Illustrative sample outputs from the bundled model</p>
       <div class="build-showcase">
         <div class="build-showcase-main">
           <div class="view-tabs" id="view-tabs" role="tablist" aria-label="Build views" hidden></div>
           <figure class="preview-figure">
             <div class="app-frame">
-              <div class="app-frame__bar">
-                <span class="app-frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="app-frame__label" id="app-frame-label">Microsoft Excel</span>
-              </div>
               <div class="app-frame__body">
                 <img id="preview-img" src="assets/saas-model/01-plan.webp" alt="3 Statement SaaS Financial Model plan preview">
               </div>
+              <div class="app-frame__bar">
+                <span class="app-frame__label" id="app-frame-label">Microsoft Excel</span>
+              </div>
             </div>
-            <figcaption class="preview-caption" id="preview-caption">Plan · scenario and year pickers · where ARR comes from, as a driver tree · cash in all three scenarios · five years</figcaption>
+            <figcaption class="preview-caption" id="preview-caption">Plan: scenario and year pickers, where ARR comes from, as a driver tree, cash in all three scenarios, five years</figcaption>
           </figure>
 
-          <div class="build-desc build-desc--under-preview">
-            <p>The sample is Corvane Software, a fictional company that sells scheduling and invoicing software to HVAC and plumbing contractors two ways: self serve Starter and Pro plans paid monthly by card, and sales led Fleet contracts billed a year upfront. Eighteen months of actuals, January 2025 to June 2026, come from the books, the billing system's subscription movements, and 189 contract terms. The plan runs month by month to December 2029 from the balances at the actuals date, and moving that date back makes it pick up from an earlier month end.</p>
-            <p>The Plan draws ARR at the end of the picked year as a tree: ARR a year earlier, plus new self serve and sales led ARR and expansion, less churn and downgrades, down to the drivers. Trials times trial to paid times new ARR per customer gives new self serve ARR, and ramped account executives times deals per AE times contract value gives new sales led ARR. Beside it, cash at every month end in all three scenarios against the cash floor, with the Series A as the step up, a runway table, and a five year summary.</p>
-            <p>New contracts come from the account executives on the hiring plan once they ramp. Contracts renew every 12 months at a renewal rate with a price uplift, so churn happens at renewal and annual billing builds deferred revenue. Payroll with January raises, hosting per customer, card fees, commissions, capital spending, a term loan, interest on cash, and tax with losses carried forward complete the three statements, and NRR and GRR come from the cohorts.</p>
-            <p>Base, Downside, and Upside run at once, so Scenarios shows them side by side and the one picked on the Plan feeds the statements, ARR, and Unit Economics. A Checks tab runs 21 tests, from the balance sheet in every month of every run to the books against the subscription and contract data, and data warnings on every row. Corvane Software is fictional and every figure is illustrative.</p>
-          </div>
         </div>
 
-        <aside class="build-rail" aria-label="Build details">
-          <section class="rail-block rail-platforms" id="rail-platforms" hidden>
-            <h2 class="rail-heading">Open this dashboard</h2>
-            <div class="platform-links" id="platform-links"></div>
-          </section>
-          <section class="rail-block rail-spec" aria-labelledby="spec-heading">
-            <h2 class="rail-heading" id="spec-heading">What is inside</h2>
-            <dl class="spec-card" id="spec-card"></dl>
-          </section>
-          <div class="rail-cta">
-            <a class="btn btn-primary" href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Hire on Upwork <span class="btn-arrow">&rarr;</span></a>
-            <a class="btn btn-ghost" href="mailto:Omari@timmermaninsight.com?subject=Project%20inquiry">Email me</a>
-          </div>
-        </aside>
       </div>
     </div>
   </section>
+  <section class="build-about" aria-labelledby="spec-heading">
+    <div class="container build-body">
+      <h2 class="build-about__head" id="spec-heading">What is inside</h2>
+      <div class="build-desc">
+        <p>The sample is Corvane Software, a fictional company that sells scheduling and invoicing software to HVAC and plumbing contractors two ways: self serve Starter and Pro plans paid monthly by card, and sales led Fleet contracts billed a year upfront. Eighteen months of actuals, January 2025 to June 2026, come from the books, the billing system’s subscription movements, and 189 contract terms. The plan runs month by month to December 2029 from the balances at the actuals date, and moving that date back makes it pick up from an earlier month end.</p>
+        <p>The Plan draws ARR at the end of the picked year as a tree: ARR a year earlier, plus new self serve and sales led ARR and expansion, less churn and downgrades, down to the drivers. Trials times trial to paid times new ARR per customer gives new self serve ARR, and ramped account executives times deals per AE times contract value gives new sales led ARR. Beside it, cash at every month end in all three scenarios against the cash floor, with the Series A as the step up, a runway table, and a five year summary.</p>
+        <p>New contracts come from the account executives on the hiring plan once they ramp. Contracts renew every 12 months at a renewal rate with a price uplift, so churn happens at renewal and annual billing builds deferred revenue. Payroll with January raises, hosting per customer, card fees, commissions, capital spending, a term loan, interest on cash, and tax with losses carried forward complete the three statements, and NRR and GRR come from the cohorts.</p>
+        <p>Base, Downside, and Upside run at once, so Scenarios shows them side by side and the one picked on the Plan feeds the statements, ARR, and Unit Economics. A Checks tab runs 21 tests, from the balance sheet in every month of every run to the books against the subscription and contract data, and data warnings on every row. Corvane Software is fictional and every figure is illustrative.</p>
+      </div>
+      <section class="rail-block rail-spec" aria-labelledby="spec-heading">
+        <dl class="spec-card" id="spec-card"></dl>
+      </section>
+    </div>
+  </section>
+  
   <section class="build-next">
-    <div class="wrap build-next__inner">
-      <a class="build-next__link" href="budget-vs-actuals.html"><span class="build-next__label">Next build</span><span class="build-next__title">Budget vs Actuals Tracker &rarr;</span></a>
+    <div class="container build-next__inner">
+      <a class="build-next__link" href="budget-vs-actuals.html"><span class="build-next__label">Next build</span><span class="build-next__title">Budget vs Actuals Tracker<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span><span class="build-next__shot" data-slot="next-build" data-kind="product"><img src="assets/budget-vs-actuals/cover.webp" width="1200" height="627" alt="" loading="lazy" decoding="async"></span></a>
       <div class="build-next__cta">
-        <a class="btn btn-primary" href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Hire on Upwork <span class="btn-arrow">&rarr;</span></a>
+        <a class="btn btn-primary" href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Hire on Upwork</a>
         <a class="btn btn-ghost" href="mailto:Omari@timmermaninsight.com?subject=Project%20inquiry">Email me</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div>
-      <div class="foot-brand"><span class="mark mark--foot">OT</span> Omari Timmerman</div>
-      <div class="foot-meta" style="margin-top:8px">FP&amp;A &amp; Spreadsheet Automation</div>
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div class="foot-about">
+      <a href="index.html" class="foot-brand" aria-label="Omari Timmerman, home"><span class="mark mark--foot" aria-hidden="true">OT</span> Omari Timmerman</a>
+      <p class="foot-meta">FP&amp;A &amp; Spreadsheet Automation</p>
     </div>
-    <nav class="foot-links" aria-label="External links">
-      <a href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Upwork</a>
-      <a href="https://www.linkedin.com/in/omari-timmerman-9a36b9190" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:Omari@timmermaninsight.com">Email</a>
+    <nav class="foot-col foot-col--wide" aria-label="Sample builds">
+      <p class="foot-head">Sample builds</p>
+      <ul>
+          <li><a href="operational-finance-control.html">Operational Finance Control Tower</a></li>
+          <li><a href="job-costing.html">Job Costing and Profitability Tracker</a></li>
+          <li><a href="pharmacray.html">PharmaCray Retail Pharmacy Analytics</a></li>
+          <li><a href="multifamily-value-add.html">Multifamily Value Add Acquisition Model</a></li>
+          <li><a href="saas-model.html">3 Statement SaaS Financial Model</a></li>
+          <li><a href="budget-vs-actuals.html">Budget vs Actuals Tracker</a></li>
+          <li><a href="automated-report-system.html">Automated Monthly Report System</a></li>
+      </ul>
     </nav>
-    <div class="foot-meta">&copy; 2026 Omari Timmerman</div>
+    <nav class="foot-col" aria-label="More work">
+      <p class="foot-head">More</p>
+      <ul>
+          <li><a href="work.html">All work</a></li>
+          <li><a href="capabilities-deck.html">Capabilities deck</a></li>
+          <li><a href="job-costing-deck.html">Job Costing deck</a></li>
+          <li><a href="builds/multifamily-memorandum/">Investment memo</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col foot-links" aria-label="Contact">
+      <p class="foot-head">Contact</p>
+      <ul>
+          <li><a href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Upwork</a></li>
+          <li><a href="https://www.linkedin.com/in/omari-timmerman-9a36b9190" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:Omari@timmermaninsight.com">Email</a></li>
+      </ul>
+    </nav>
+    <div class="foot-legal foot-meta"><span>&copy; 2026 Omari Timmerman</span><span>Omari@timmermaninsight.com</span></div>
   </div>
 </footer>
 
-<script src="theme.js?v=20261119b"></script>
-<script src="reveal.js?v=20261119b"></script>
-<script src="works.js?v=20261119b"></script>
-<script src="build-nav.js?v=20261119b"></script>
-<script src="platforms.js?v=20261119b"></script>
-<script src="build-detail.js?v=20261119b"></script>
+<script src="theme.js?v=20261128c"></script>
+<script src="reveal.js?v=20261128c"></script>
+<script src="works.js?v=20261128c"></script>
+<script src="build-nav.js?v=20261128c"></script>
+<script src="platforms.js?v=20261128c"></script>
+<script src="build-detail.js?v=20261128c"></script>
 <script>
   initBuildNav('saas-model.html');
   initDetailNavScroll();

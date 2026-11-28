@@ -41,7 +41,7 @@ function renderPlatformLinks(platforms) {
         ? '<span class="platform-link__icon"><img src="' + logo + '" alt=""></span>'
         : '<span class="platform-link__swatch" aria-hidden="true"></span>') +
       '<span class="platform-link__name">' + p.name + '</span>' +
-      '<span class="platform-link__arrow" aria-hidden="true">&rarr;</span>';
+      '<svg class="platform-link__ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
     container.appendChild(link);
   });
 }

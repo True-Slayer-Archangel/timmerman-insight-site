@@ -17,7 +17,11 @@ function renderWorkCard(item, options) {
   vis.className = 'work-vis work-vis--thumb' + (opts.gallery ? ' work-thumb' : '');
 
   var frame = document.createElement('div');
-  if (opts.gallery) frame.className = 'work-thumb__frame';
+  if (opts.gallery) {
+    frame.className = 'work-thumb__frame';
+    frame.setAttribute('data-slot', 'cover-' + item.id);
+    frame.setAttribute('data-kind', 'product');
+  }
 
   var img = null;
   if (!opts.gallery || !item.livePreview || !item.href) {
@@ -57,16 +61,13 @@ function renderWorkCard(item, options) {
       frame.appendChild(img);
     }
     vis.appendChild(frame);
+    // "Video demo" and "Interactive" are facts about the piece, so they sit with its tags, after the title.
     if (!item.livePreview && typeof hasVideo === 'function' && hasVideo(item)) {
-      var videoBadge = document.createElement('span');
-      videoBadge.className = 'work-thumb__badge work-thumb__badge--video';
-      videoBadge.textContent = 'Video demo';
-      vis.appendChild(videoBadge);
+      var factLabel = 'Video demo';
+      var factClass = 'chip chip--fact work-thumb__badge work-thumb__badge--video';
     } else if (!item.livePreview && typeof hasInteractive === 'function' && hasInteractive(item)) {
-      var badge = document.createElement('span');
-      badge.className = 'work-thumb__badge work-thumb__badge--interactive';
-      badge.textContent = 'Interactive';
-      vis.appendChild(badge);
+      var factLabel = 'Interactive';
+      var factClass = 'chip chip--fact work-thumb__badge work-thumb__badge--interactive';
     }
   } else if (img) {
     vis.appendChild(img);
@@ -83,6 +84,12 @@ function renderWorkCard(item, options) {
 
   var chips = document.createElement('div');
   chips.className = 'chips';
+  if (opts.gallery && factLabel) {
+    var fact = document.createElement('span');
+    fact.className = factClass;
+    fact.textContent = factLabel;
+    chips.appendChild(fact);
+  }
   item.tags.forEach(function(tag) {
     var chip = document.createElement('span');
     chip.className = 'chip';
@@ -93,7 +100,7 @@ function renderWorkCard(item, options) {
   var cue = document.createElement('span');
   cue.className = 'view-link';
   var linkText = item.linkLabel || (item.category === 'ppt' ? 'View presentation' : 'View dashboard');
-  cue.innerHTML = linkText + ' &rarr;';
+  cue.textContent = linkText;
 
   body.appendChild(title);
   body.appendChild(blurb);

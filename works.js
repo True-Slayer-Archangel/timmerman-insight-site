@@ -5,6 +5,10 @@
   2. Detail pages copy an existing one (e.g. operational-finance-control.html).
      The page title, summary and chips come from this file, matched by `href`.
   3. Add the page to sitemap.xml.
+  4. A featured build also needs a row in the homepage's workbook index (the
+     list marked data-work-index in index.html): its tab and check counts, the
+     question its preview answers, and a 1152 x 648 crop of its first view in
+     assets/home/<id>.webp. The homepage no longer builds cards from this file.
 
   EXCEL APPS (category: 'apps')
   The "Excel Apps" filter stays hidden until the first app here has an image.
@@ -119,7 +123,7 @@ var works = [
     category: 'dashboard',
     image: 'assets/saas-model/cover.webp',
     href: 'saas-model.html',
-    blurb: 'Plans a SaaS company month by month, from its own actuals through December 2029. Self serve and sales led ARR are built from their drivers, the three statements balance every month, and Base, Downside, and Upside run side by side. A driver tree shows where each year\'s ARR comes from, and 21 checks run underneath.',
+    blurb: 'Plans a SaaS company month by month, from its own actuals through December 2029. Self serve and sales led ARR are built from their drivers, the three statements balance every month, and Base, Downside, and Upside run side by side. A driver tree shows where each year’s ARR comes from, and 21 checks run underneath.',
     tags: ['Excel', 'Google Sheets', 'SaaS metrics', 'Scenarios'],
     featured: true
   },
@@ -145,7 +149,7 @@ var works = [
       ]
     },
     href: 'budget-vs-actuals.html',
-    blurb: 'Drop in a budget export and a raw GL export, and it shows spend against plan for every department and category: budget to date, actual, the gap in dollars and percent, the full year outlook, and what\'s left to spend. Comes with a filtered dashboard, a department drill down, and 26 checks.',
+    blurb: 'Drop in a budget export and a raw GL export, and it shows spend against plan for every department and category: budget to date, actual, the gap in dollars and percent, the full year outlook, and what’s left to spend. Comes with a filtered dashboard, a department drill down, and 26 checks.',
     tags: ['Excel', 'Google Sheets', 'Budget vs actuals', 'Full year outlook'],
     featured: true
   },
@@ -265,7 +269,7 @@ var works = [
       { id: '17', img: 'assets/decks/capabilities/slide-17.webp', alt: 'Capabilities deck slide 17 of 20: Verified Upwork reviews' },
       { id: '18', img: 'assets/decks/capabilities/slide-18.webp', alt: 'Capabilities deck slide 18 of 20: Two ways to work together' },
       { id: '19', img: 'assets/decks/capabilities/slide-19.webp', alt: 'Capabilities deck slide 19 of 20: Seven sample builds you can open' },
-      { id: '20', img: 'assets/decks/capabilities/slide-20.webp', alt: 'Capabilities deck slide 20 of 20: Tell me the decision. I\'ll build the file.' }
+      { id: '20', img: 'assets/decks/capabilities/slide-20.webp', alt: 'Capabilities deck slide 20 of 20: Tell me the decision. I’ll build the file.' }
     ]
   },
   {
@@ -281,13 +285,13 @@ var works = [
     slides: [
       { id: '01', img: 'assets/decks/job-costing/slide-01.webp', alt: 'Job Costing deck slide 1 of 14: A job costing and profitability control tower' },
       { id: '02', img: 'assets/decks/job-costing/slide-02.webp', alt: 'Job Costing deck slide 2 of 14: The client: a field services firm, costing by job' },
-      { id: '03', img: 'assets/decks/job-costing/slide-03.webp', alt: 'Job Costing deck slide 3 of 14: The problem: QuickBooks alone couldn\'t say which jobs make money' },
+      { id: '03', img: 'assets/decks/job-costing/slide-03.webp', alt: 'Job Costing deck slide 3 of 14: The problem: QuickBooks alone couldn’t say which jobs make money' },
       { id: '04', img: 'assets/decks/job-costing/slide-04.webp', alt: 'Job Costing deck slide 4 of 14: The architecture: from raw exports to job level profit' },
       { id: '05', img: 'assets/decks/job-costing/slide-05.webp', alt: 'Job Costing deck slide 5 of 14: Sources ingested: six sources, one model' },
       { id: '06', img: 'assets/decks/job-costing/slide-06.webp', alt: 'Job Costing deck slide 6 of 14: The normalization layer: messy source data, cleaned by mapping' },
       { id: '07', img: 'assets/decks/job-costing/slide-07.webp', alt: 'Job Costing deck slide 7 of 14: Cost classification: every dollar tagged three ways' },
       { id: '08', img: 'assets/decks/job-costing/slide-08.webp', alt: 'Job Costing deck slide 8 of 14: Job profitability: profit by job' },
-      { id: '09', img: 'assets/decks/job-costing/slide-09.webp', alt: 'Job Costing deck slide 9 of 14: Revenue realization: booked isn\'t the same as collected' },
+      { id: '09', img: 'assets/decks/job-costing/slide-09.webp', alt: 'Job Costing deck slide 9 of 14: Revenue realization: booked isn’t the same as collected' },
       { id: '10', img: 'assets/decks/job-costing/slide-10.webp', alt: 'Job Costing deck slide 10 of 14: Monthly rollup: the company position, month by month' },
       { id: '11', img: 'assets/decks/job-costing/slide-11.webp', alt: 'Job Costing deck slide 11 of 14: Service mix: what the book is made of' },
       { id: '12', img: 'assets/decks/job-costing/slide-12.webp', alt: 'Job Costing deck slide 12 of 14: Job file: one job, every month' },

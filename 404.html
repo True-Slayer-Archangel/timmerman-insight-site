@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex">
 <script>
 (function(){
-  var stored = localStorage.getItem('theme');
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch (e) {}
   var dark = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   if (dark) document.documentElement.setAttribute('data-theme', 'dark');
 })();
@@ -20,18 +21,18 @@
 <meta property="og:image" content="https://timmermaninsight.com/assets/og-default.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://timmermaninsight.com/assets/og-default.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2334C29E'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EOT%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261119b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2300536E'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EOT%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=20261128c">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a href="/index.html" class="brand"><span class="mark">OT</span> Omari Timmerman</a>
-    <nav class="nav-links" aria-label="Portfolio sections">
+  <div class="container nav-inner">
+    <a href="/index.html" class="brand" aria-label="Omari Timmerman, home"><span class="mark" aria-hidden="true">OT</span> Omari Timmerman</a>
+    <nav class="nav-links" aria-label="Site">
       <a href="/index.html#services">Services</a>
       <a href="/work.html">Work</a>
       <a href="/index.html#about">About</a>
@@ -46,15 +47,14 @@
   </div>
 </header>
 
-<main>
-  <section class="detail-hero">
-    <div class="wrap">
+<main id="main">
+  <section class="notfound">
+    <div class="container">
       <header class="build-header reveal">
-        <span class="eyebrow">404</span>
         <h1>Page not found</h1>
         <p class="summary">That URL is not on this site. Head back to the home page or browse selected work.</p>
-        <div class="hero-actions" style="margin-top:28px">
-          <a class="btn btn-primary" href="/index.html">Back to home <span class="btn-arrow">&rarr;</span></a>
+        <div class="actions">
+          <a class="btn btn-primary" href="/index.html">Back to home</a>
           <a class="btn btn-ghost" href="/work.html">View all work</a>
         </div>
       </header>
@@ -62,25 +62,49 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div>
-      <div class="foot-brand"><span class="mark mark--foot">OT</span> Omari Timmerman</div>
-      <div class="foot-meta" style="margin-top:8px">FP&amp;A &amp; Spreadsheet Automation</div>
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div class="foot-about">
+      <a href="/index.html" class="foot-brand" aria-label="Omari Timmerman, home"><span class="mark mark--foot" aria-hidden="true">OT</span> Omari Timmerman</a>
+      <p class="foot-meta">FP&amp;A &amp; Spreadsheet Automation</p>
     </div>
-    <nav class="foot-links" aria-label="External links">
-      <a href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Upwork</a>
-      <a href="https://www.linkedin.com/in/omari-timmerman-9a36b9190" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:Omari@timmermaninsight.com">Email</a>
+    <nav class="foot-col foot-col--wide" aria-label="Sample builds">
+      <p class="foot-head">Sample builds</p>
+      <ul>
+          <li><a href="/operational-finance-control.html">Operational Finance Control Tower</a></li>
+          <li><a href="/job-costing.html">Job Costing and Profitability Tracker</a></li>
+          <li><a href="/pharmacray.html">PharmaCray Retail Pharmacy Analytics</a></li>
+          <li><a href="/multifamily-value-add.html">Multifamily Value Add Acquisition Model</a></li>
+          <li><a href="/saas-model.html">3 Statement SaaS Financial Model</a></li>
+          <li><a href="/budget-vs-actuals.html">Budget vs Actuals Tracker</a></li>
+          <li><a href="/automated-report-system.html">Automated Monthly Report System</a></li>
+      </ul>
     </nav>
-    <div class="foot-meta">&copy; 2026 Omari Timmerman</div>
+    <nav class="foot-col" aria-label="More work">
+      <p class="foot-head">More</p>
+      <ul>
+          <li><a href="/work.html">All work</a></li>
+          <li><a href="/capabilities-deck.html">Capabilities deck</a></li>
+          <li><a href="/job-costing-deck.html">Job Costing deck</a></li>
+          <li><a href="/builds/multifamily-memorandum/">Investment memo</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col foot-links" aria-label="Contact">
+      <p class="foot-head">Contact</p>
+      <ul>
+          <li><a href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Upwork</a></li>
+          <li><a href="https://www.linkedin.com/in/omari-timmerman-9a36b9190" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:Omari@timmermaninsight.com">Email</a></li>
+      </ul>
+    </nav>
+    <div class="foot-legal foot-meta"><span>&copy; 2026 Omari Timmerman</span><span>Omari@timmermaninsight.com</span></div>
   </div>
 </footer>
 
-<script src="/theme.js?v=20261119b"></script>
-<script src="/reveal.js?v=20261119b"></script>
+<script src="/theme.js?v=20261128c"></script>
+<script src="/reveal.js?v=20261128c"></script>
 <script>
-  initReveal(document, { detail: true });
+  if (typeof initReveal === 'function') initReveal(document, { detail: true });
   var nav = document.getElementById('nav');
   window.addEventListener('scroll', function(){
     if (window.scrollY > 8) { nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }

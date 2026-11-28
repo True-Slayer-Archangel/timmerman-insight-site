@@ -45,7 +45,8 @@ function initWorkBackLinks(categoryOverride) {
       link.href = href;
       link.setAttribute('aria-label', label);
       var words = label.split(' ');
-      link.innerHTML = '<span>&larr; ' + (words.length > 3 ? words.slice(0, 2).join(' ') + ' <span class="build-back__long">' + words.slice(2, -1).join(' ') + ' </span>' + words[words.length - 1] : label) + '</span>';
+      var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+      link.innerHTML = '<span>' + icon + (words.length > 3 ? words.slice(0, 2).join(' ') + ' <span class="build-back__long">' + words.slice(2, -1).join(' ') + ' </span>' + words[words.length - 1] : label) + '</span>';
     }
   });
 }

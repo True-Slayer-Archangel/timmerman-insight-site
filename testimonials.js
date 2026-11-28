@@ -1,3 +1,5 @@
+/* Upwork reviews: a rail that scrolls by touch, wheel and keyboard on its own; the buttons move it a page at a time
+   and wrap at either end, and the counter shows the page. Without script, the rail still scrolls. */
 function initTestimonialCarousel() {
   var viewport = document.getElementById('tst-viewport');
   var track = document.getElementById('tst-track');
@@ -7,55 +9,49 @@ function initTestimonialCarousel() {
   if (!viewport || !track || !prev || !next) return;
 
   var cards = track.querySelectorAll('.tst');
-  var index = 0;
+  if (!cards.length) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function step() {
+    var gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    return cards[0].getBoundingClientRect().width + gap;
+  }
+
   function perView() {
-    if (window.innerWidth <= 680) return 1;
-    if (window.innerWidth <= 980) return 2;
-    return 3;
+    return Math.max(1, Math.round((viewport.clientWidth + 1) / step()));
   }
 
   function pageCount() {
     return Math.max(1, Math.ceil(cards.length / perView()));
   }
 
+  function currentPage() {
+    var max = viewport.scrollWidth - viewport.clientWidth;
+    if (max > 0 && viewport.scrollLeft >= max - 2) return pageCount() - 1;
+    var first = Math.round(viewport.scrollLeft / step());
+    return Math.min(pageCount() - 1, Math.floor(first / perView()));
+  }
+
   function update() {
-    var pv = perView();
+    if (counter) counter.textContent = (currentPage() + 1) + ' / ' + pageCount();
+  }
+
+  function goTo(page) {
     var pages = pageCount();
-    if (index >= pages) index = pages - 1;
-
-    var gap = 18;
-    var width = viewport.clientWidth;
-    var cardWidth = (width - gap * (pv - 1)) / pv;
-
-    cards.forEach(function(card) {
-      card.style.flexBasis = cardWidth + 'px';
-      card.style.maxWidth = cardWidth + 'px';
-    });
-
-    var offset = index * pv * (cardWidth + gap);
-    track.style.transform = 'translateX(-' + offset + 'px)';
-
-    if (counter) {
-      counter.textContent = (index + 1) + ' / ' + pages;
-    }
+    var target = ((page % pages) + pages) % pages;
+    var left = Math.min(target * perView() * step(), viewport.scrollWidth - viewport.clientWidth);
+    viewport.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
   }
 
-  prev.addEventListener('click', function() {
-    index = (index - 1 + pageCount()) % pageCount();
-    update();
-  });
+  prev.addEventListener('click', function() { goTo(currentPage() - 1); });
+  next.addEventListener('click', function() { goTo(currentPage() + 1); });
 
-  next.addEventListener('click', function() {
-    index = (index + 1) % pageCount();
-    update();
-  });
-
+  var ticking = false;
+  viewport.addEventListener('scroll', function() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function() { ticking = false; update(); });
+  }, { passive: true });
   window.addEventListener('resize', update);
-  if (!reduce) {
-    track.style.transition = 'transform 0.45s ease';
-  }
-
   update();
 }

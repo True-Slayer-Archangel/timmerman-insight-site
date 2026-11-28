@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){
-  var stored = localStorage.getItem('theme');
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch (e) {}
   var dark = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   if (dark) document.documentElement.setAttribute('data-theme', 'dark');
 })();
@@ -20,19 +21,18 @@
 <meta property="og:title" content="Omari Timmerman · FP&A Dashboards &amp; Spreadsheet Automation">
 <meta property="og:description" content="Financial models, dashboards, and reporting in Excel and Google Sheets, with the checks built in.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2334C29E'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EOT%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261119b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2300536E'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EOT%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261128c">
 </head>
 <body>
+<a class="skip-link" href="#top">Skip to content</a>
 
-<!-- NAV -->
 <header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a href="#top" class="brand"><span class="mark">OT</span> Omari Timmerman</a>
-    <nav class="nav-links">
+  <div class="container nav-inner">
+    <a href="#top" class="brand" aria-label="Omari Timmerman, home"><span class="mark" aria-hidden="true">OT</span> Omari Timmerman</a>
+    <nav class="nav-links" aria-label="Site">
       <a href="#services">Services</a>
       <a href="work.html">Work</a>
       <a href="#about">About</a>
@@ -49,154 +49,190 @@
 
 <main id="top">
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-grid-bg"></div>
-  <div class="wrap hero-inner">
-    <div class="hero-copy">
-      <span class="eyebrow">FP&amp;A · Spreadsheet Automation · Dashboards</span>
-      <h1>Financial models and dashboards in Excel and Google Sheets, <span class="hl">with the checks built in</span>.</h1>
-      <p class="hero-sub">I'm Omari. Finance teams and founders hire me to turn their exports into reports that refresh in one click, and to build the models they take to investors and lenders.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Hire on Upwork <span class="btn-arrow">&rarr;</span></a>
+<section class="hero" id="work" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__head">
+      <h1 id="hero-title">Spreadsheets with the checks built in.</h1>
+    </div>
+    <div class="hero__aside">
+      <p class="lead">Financial models, dashboards and reports in Excel and Google Sheets.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Hire on Upwork</a>
         <a class="btn btn-ghost" href="mailto:Omari@timmermaninsight.com?subject=Project%20inquiry">Email me</a>
       </div>
-      <div class="hero-trust">
-        <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-        <span>4.8 average rating</span>
-        <span class="dot"></span>
-        <span>Top Rated Plus on Upwork</span>
-      </div>
+      <p class="hero__trust">Top Rated Plus on Upwork, with a 4.8 average rating</p>
     </div>
 
-    <div class="hero-vis">
-      <a class="hero-shot" href="operational-finance-control.html">
-        <img src="assets/operational-finance-control/cover.webp" width="1200" height="721" style="display:block;width:100%;max-width:100%;height:auto" alt="The Dashboard tab of the Operational Finance Control Tower workbook">
-        <span class="hero-shot__cap">Operational Finance Control Tower · Dashboard</span>
+    <div class="hero__index">
+      <div class="index-head" aria-hidden="true"><span>Build</span><span>Tabs</span><span>Checks</span></div>
+      <ol class="index" data-work-index aria-label="Sample builds">
+        <li><a href="operational-finance-control.html" class="is-active" data-img="assets/home/operational-finance-control.webp" data-alt="Top of the Control Tower's Dashboard tab: available operating cash, the bridge from cash in bank, and the first controls" data-q="How much of the bank balance is free to spend?" data-cue="View dashboard"><span class="index__name">Operational Finance Control Tower</span><span class="index__num">14<span class="visually-hidden"> tabs,</span></span><span class="index__num">24<span class="visually-hidden"> checks</span></span></a></li>
+        <li><a href="job-costing.html" data-img="assets/home/job-costing.webp" data-alt="Top of the Job Costing dashboard: filters, six KPI tiles, and billed versus cost by month" data-q="Turns job, invoice, and cost exports into a WIP schedule and projected margin for every job." data-cue="View tracker"><span class="index__name">Job Costing and Profitability Tracker</span><span class="index__num">15<span class="visually-hidden"> tabs,</span></span><span class="index__num">30<span class="visually-hidden"> checks</span></span></a></li>
+        <li><a href="multifamily-value-add.html" data-img="assets/home/multifamily-value-add.webp" data-alt="Top of the Multifamily Deal Sheet: the returns, purchase, and financing ledgers beside the annual pro forma" data-q="Underwrites a value add apartment deal one unit at a time." data-cue="View model"><span class="index__name">Multifamily Value Add Acquisition Model</span><span class="index__num">13<span class="visually-hidden"> tabs,</span></span><span class="index__num">19<span class="visually-hidden"> checks</span></span></a></li>
+        <li><a href="saas-model.html" data-img="assets/home/saas-model.webp" data-alt="Top of the SaaS model's Plan tab: the driver tree that breaks down ARR at December 2027" data-q="Plans a SaaS company month by month, from its own actuals through December 2029." data-cue="View model"><span class="index__name">3 Statement SaaS Financial Model</span><span class="index__num">15<span class="visually-hidden"> tabs,</span></span><span class="index__num">21<span class="visually-hidden"> checks</span></span></a></li>
+        <li><a href="budget-vs-actuals.html" data-img="assets/home/budget-vs-actuals.webp" data-alt="Top of the Budget vs Actuals dashboard: four KPI tiles and the cumulative plan versus actual line" data-q="Drop in a budget export and a raw GL export, and it shows spend against plan for every department and category." data-cue="View tracker"><span class="index__name">Budget vs Actuals Tracker</span><span class="index__num">11<span class="visually-hidden"> tabs,</span></span><span class="index__num">26<span class="visually-hidden"> checks</span></span></a></li>
+        <li><a href="automated-report-system.html" data-img="assets/home/automated-report-system.webp" data-alt="Top of the monthly revenue report page, with its headline, figures, and commentary" data-q="A one page monthly revenue report that builds itself from a sales ledger." data-cue="View report"><span class="index__name">Automated Monthly Report System</span><span class="index__num">10<span class="visually-hidden"> tabs,</span></span><span class="index__num">15<span class="visually-hidden"> checks</span></span></a></li>
+      </ol>
+      <p class="index-note">Client work is anonymized, and the rest uses sample data. The formulas and checks are the real thing.</p>
+      <a class="index-all" href="work.html">View all work</a>
+    </div>
+
+    <figure class="hero__preview">
+      <a class="hero__shot" href="operational-finance-control.html" data-preview-shot data-slot="hero" data-kind="product" data-alt="The Dashboard tab of the build picked in the list">
+        <img src="assets/home/operational-finance-control.webp" width="1152" height="648" alt="Top of the Control Tower's Dashboard tab: available operating cash, the bridge from cash in bank, and the first controls" fetchpriority="high" decoding="async">
       </a>
-    </div>
+      <figcaption class="hero__cap"><span data-preview-q>How much of the bank balance is free to spend?</span> <a href="operational-finance-control.html" data-preview-cue>View dashboard</a></figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- STATS -->
-<section class="stats" aria-label="Track record">
-  <div class="wrap">
-    <div class="stats-grid">
-      <div class="stat reveal">
-        <div class="num"><span>100+</span></div>
-        <div class="lab">Projects delivered</div>
-      </div>
-      <div class="stat reveal">
-        <div class="num"><span>4.8</span></div>
-        <div class="lab">Average client rating</div>
-      </div>
-      <div class="stat reveal">
-        <div class="num"><span>91%</span></div>
-        <div class="lab">Job Success Score</div>
-      </div>
-      <div class="stat reveal">
-        <div class="num num-status"><span class="status-badge">Top Rated Plus</span></div>
-        <div class="lab">Upwork status</div>
+<section class="case" id="watch" aria-labelledby="watch-title">
+  <div class="container">
+    <div class="split-head">
+      <h2 id="watch-title">Watch a build in use.</h2>
+      <div class="split-head__aside">
+        <p class="lead">A 2 min 29 s walkthrough of the Budget vs Actuals Tracker, narrated, with subtitles.</p>
+        <a class="btn btn-ghost" href="budget-vs-actuals.html">View tracker</a>
       </div>
     </div>
+    <figure class="case__video">
+      <video id="case-video" controls playsinline preload="none" width="1600" height="900" poster="assets/budget-vs-actuals/how-to-use-poster.webp" aria-label="How to use the Budget vs Actuals Tracker, 2 min 29 s, narrated, with subtitles">
+        <source src="assets/budget-vs-actuals/how-to-use.mp4" type="video/mp4">
+        <a href="assets/budget-vs-actuals/how-to-use.mp4">Watch the how to use video (MP4)</a>
+      </video>
+    </figure>
+    <ol class="chapters" data-chapters aria-label="Jump to a part of the video">
+      <li><button type="button" data-t="0"><span class="chapters__t">0:00</span><span class="chapters__label">What it shows</span></button></li>
+      <li><button type="button" data-t="26.1"><span class="chapters__t">0:26</span><span class="chapters__label">Assumptions and Mappings</span></button></li>
+      <li><button type="button" data-t="42.3"><span class="chapters__t">0:42</span><span class="chapters__label">Step 1: paste the GL export</span></button></li>
+      <li><button type="button" data-t="60.6"><span class="chapters__t">1:00</span><span class="chapters__label">Step 2: update the budget</span></button></li>
+      <li><button type="button" data-t="71.1"><span class="chapters__t">1:11</span><span class="chapters__label">Step 3: as of date</span></button></li>
+      <li><button type="button" data-t="79.8"><span class="chapters__t">1:19</span><span class="chapters__label">Step 4: Checks</span></button></li>
+      <li><button type="button" data-t="95.4"><span class="chapters__t">1:35</span><span class="chapters__label">Step 5: the Dashboard</span></button></li>
+      <li><button type="button" data-t="126.6"><span class="chapters__t">2:06</span><span class="chapters__label">Variance and Department Detail</span></button></li>
+    </ol>
   </div>
 </section>
 
-
-<!-- SERVICES -->
-<section id="services">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">What I build</span>
-      <h2>Most projects are one of these six.</h2>
-      <p>Each one starts from your own exports and the way your team already works.</p>
+<section class="services" id="services" aria-labelledby="services-title">
+  <div class="container services__grid">
+    <div class="services__head">
+      <h2 id="services-title">Most projects are one of these six.</h2>
+      <p class="lead">Each one starts from your own exports and the way your team already works.</p>
     </div>
-    <div class="services-grid">
-      <div class="svc reveal">
-        <div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M3 13h4v8H3zM10 7h4v14h-4zM17 3h4v18h-4z"/></svg></div>
-        <h3>FP&amp;A Dashboards</h3>
-        <p>KPI and financial dashboards that refresh from your own data, with variances and trends laid out for the monthly review.</p>
-      </div>
-      <div class="svc reveal">
-        <div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></div>
-        <h3>Excel &amp; Sheets Automation</h3>
-        <p>Power Query, VBA, and Apps Script for the jobs you redo every week. The report refreshes in a click instead of taking an afternoon of copy and paste.</p>
-      </div>
-      <div class="svc reveal">
-        <div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M9 9v11M14 4v16"/></svg></div>
-        <h3>Financial Models</h3>
-        <p>Three statement models, SaaS forecasts, and scenarios, laid out so someone else can follow every number and change an assumption without breaking anything.</p>
-      </div>
-      <div class="svc reveal">
-        <div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M3 12l4-4 4 3 7-7M21 7v5h-5M3 21h18"/></svg></div>
-        <h3>Budget vs Actuals</h3>
-        <p>Trackers that compare spend with plan as soon as the GL export lands, and flag the lines running over before month end.</p>
-      </div>
-      <div class="svc reveal">
-        <div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 5 5.5.8-4 3.9 1 5.5L12 20l-5 2.6 1-5.5-4-3.9 5.5-.8z"/></svg></div>
-        <h3>Excel Apps &amp; Custom Tools</h3>
-        <p>Workbooks with menus, forms, and buttons, so your team clicks through a quote, an invoice, or a schedule instead of editing formulas.</p>
-      </div>
-      <div class="svc reveal">
-        <div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v4l3 2"/></svg></div>
-        <h3>AI Assisted Finance Tools</h3>
-        <p>Sheets that call Claude or OpenAI to categorize transactions, draft commentary, or summarize a month, right inside the workbook.</p>
-      </div>
-    </div>
+    <ul class="rows">
+      <li class="reveal"><h3>FP&amp;A Dashboards</h3><p>KPI and financial dashboards that refresh from your own data, with variances and trends laid out for the monthly review.</p></li>
+      <li class="reveal"><h3>Excel &amp; Sheets Automation</h3><p>Power Query, VBA, and Apps Script for the jobs you redo every week. The report refreshes in a click instead of taking an afternoon of copy and paste.</p></li>
+      <li class="reveal"><h3>Financial Models</h3><p>Three statement models, SaaS forecasts, and scenarios, laid out so someone else can follow every number and change an assumption without breaking anything.</p></li>
+      <li class="reveal"><h3>Budget vs Actuals</h3><p>Trackers that compare spend with plan as soon as the GL export lands, and flag the lines running over before month end.</p></li>
+      <li class="reveal"><h3>Excel Apps &amp; Custom Tools</h3><p>Workbooks with menus, forms, and buttons, so your team clicks through a quote, an invoice, or a schedule instead of editing formulas.</p></li>
+      <li class="reveal"><h3>AI Assisted Finance Tools</h3><p>Sheets that call Claude or OpenAI to categorize transactions, draft commentary, or summarize a month, right inside the workbook.</p></li>
+    </ul>
   </div>
 </section>
 
-<!-- WORK -->
-<section id="work">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Sample work</span>
-      <h2>Some recent builds.</h2>
-      <p>Each one is a working file you can open in Excel or Google Sheets. The names and figures are sample data; the formulas and checks are the real thing.</p>
-    </div>
-    <div class="work-grid" id="featured-work"></div>
-    <div class="reveal" style="margin-top:28px;text-align:center">
-      <a class="btn btn-ghost" href="work.html">View all work <span class="btn-arrow">&rarr;</span></a>
-    </div>
-    <div class="work-cta reveal">
-      <p>Want something like this built around your own numbers?</p>
-      <div class="cta-pair">
-        <a class="btn btn-primary" href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Hire on Upwork <span class="btn-arrow">&rarr;</span></a>
-        <a class="btn btn-ghost" href="mailto:Omari@timmermaninsight.com?subject=Project%20inquiry">Email me</a>
+<section class="apps" id="apps" aria-labelledby="apps-title">
+  <div class="container">
+    <div class="apps__head">
+      <h2 id="apps-title">Job site apps for field crews.</h2>
+      <div class="apps__intro">
+        <p class="lead">Your crew logs the day on their phones, and it lands in your Google Sheet.</p>
+        <a class="btn btn-ghost" href="mailto:Omari@timmermaninsight.com?subject=Job%20site%20app">Ask about an app</a>
       </div>
     </div>
+
+    <figure class="apps__demo">
+      <div class="app-sample" data-slot="app-demo" data-kind="product" data-alt="Screen recording of the demo app: a crew lead saves a daily report on a phone, then the row appears in the Google Sheet and the dashboard" role="img" aria-label="Example: a daily report on a phone for 14 Elm St remodel, with crew hours, materials, and a receipt read by AI, and the new row it adds to the daily log in Google Sheets">
+        <div class="app-phone">
+          <div class="app-phone__bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            <span class="app-phone__title">Daily report</span>
+          </div>
+          <div class="app-phone__body">
+            <div class="app-field"><span class="app-field__label">Job</span><span class="app-field__value">14 Elm St remodel<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            <div class="app-field"><span class="app-field__label">Date</span><span class="app-field__value">2 Dec 2026<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span></div>
+            <div class="app-field">
+              <span class="app-field__label">Crew hours</span>
+              <ul class="app-list">
+                <li><span>Lead carpenter</span><span class="num">8.0</span></li>
+                <li><span>Carpenter</span><span class="num">8.0</span></li>
+                <li><span>Helper</span><span class="num">6.5</span></li>
+              </ul>
+            </div>
+            <div class="app-field"><span class="app-field__label">Materials</span><span class="app-field__value">2x4 studs, 40</span></div>
+            <div class="app-receipt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              <span><b>Receipt photo, read by AI</b>Example Supply Co., $410.00</span>
+            </div>
+            <span class="app-save">Save report</span>
+          </div>
+        </div>
+
+        <div class="app-sheet">
+          <div class="app-sheet__bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+            <span class="app-sheet__name">Example Builders jobs</span>
+            <span class="app-sheet__tab">Daily log</span>
+          </div>
+          <table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Job</th><th scope="col" class="num">Crew hours</th><th scope="col" class="is-wide">Materials</th><th scope="col" class="num is-wide">Receipts</th></tr></thead>
+            <tbody>
+              <tr><td>1 Dec</td><td>14 Elm St remodel</td><td class="num">24.0</td><td class="is-wide">Drywall, 30 sheets</td><td class="num is-wide">$290.00</td></tr>
+              <tr><td>1 Dec</td><td>9 Oak Ave repair</td><td class="num">8.0</td><td class="is-wide">Fittings</td><td class="num is-wide">$60.00</td></tr>
+              <tr><td>1 Dec</td><td>22 Pine Rd deck</td><td class="num">16.0</td><td class="is-wide">Deck boards, 24</td><td class="num is-wide">$540.00</td></tr>
+              <tr class="is-new"><td>2 Dec</td><td>14 Elm St remodel</td><td class="num">22.5</td><td class="is-wide">2x4 studs, 40</td><td class="num is-wide">$410.00</td></tr>
+            </tbody>
+          </table>
+          <p class="app-sheet__note">The new row came from the phone. Job costing reads from this tab.</p>
+        </div>
+      </div>
+      <figcaption class="caption">Example of a crew’s daily report and the row it adds to the sheet. Sample data.</figcaption>
+    </figure>
+
+    <dl class="apps__facts">
+      <div><dt>On site</dt><dd>Daily reports, hours, materials, and photos, entered on a phone.</dd></div>
+      <div><dt>In the office</dt><dd>Each entry lands in your Google Sheet and dashboard when the phone syncs.</dd></div>
+      <div><dt>Receipts</dt><dd>Snap a receipt or delivery ticket, and AI types it into a row.</dd></div>
+      <div><dt>Yours to keep</dt><dd>Built on AppSheet, which most Google Workspace plans include. You pay once for the app.</dd></div>
+    </dl>
   </div>
 </section>
 
-
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap about-inner">
-    <div class="about-photo reveal">
-      <div class="photo-frame"><img src="assets/omari-photo.webp" alt="Omari Timmerman, FP&amp;A and spreadsheet automation specialist" width="456" height="381" loading="lazy"></div>
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="container about__grid">
+    <figure class="about__photo">
+      <img src="assets/omari-photo.webp" alt="Omari Timmerman, FP&amp;A and spreadsheet automation specialist" width="462" height="383" loading="lazy" decoding="async">
+    </figure>
+    <div class="about__text">
+      <h2 id="about-title">More than a hundred projects, mostly in Excel and Google Sheets.</h2>
+      <p>I started freelancing after a few internships. The advice I kept hearing was to work for free until I had enough experience, and in this economy that didn’t make sense to me, so I took the harder road and went straight to paid client work. Today I’m a Top Rated Plus freelancer on Upwork.</p>
+      <p>The part I enjoy most is working out what’s slowing someone down and building the fix. Most of my clients are finance teams and founders who need a model, dashboard, or report they can put in front of a board or a lender, so I build each file to be checked: inputs in one place, formulas you can follow, and a tab that shows whether the numbers tie.</p>
     </div>
-    <div class="about-text reveal">
-      <span class="eyebrow">About</span>
-      <h2>More than a hundred projects, mostly in Excel and Google Sheets.</h2>
-      <p>I started freelancing after a few internships. The advice I kept hearing was to work for free until I had enough experience, and in this economy that didn't make sense to me, so I took the harder road and went straight to paid client work. Today I'm a Top Rated Plus freelancer on Upwork.</p>
-      <p>The part I enjoy most is working out what's slowing someone down and building the fix. Most of my clients are finance teams and founders who need a model, dashboard, or report they can put in front of a board or a lender, so I build each file to be checked: inputs in one place, formulas you can follow, and a tab that shows whether the numbers tie.</p>
-    </div>
+    <dl class="figures" aria-label="Track record on Upwork">
+      <div><dt>Projects delivered</dt><dd>100+</dd></div>
+      <div><dt>Average client rating</dt><dd>4.8</dd></div>
+      <div><dt>Job Success Score</dt><dd>91%</dd></div>
+      <div><dt>Upwork status</dt><dd>Top Rated Plus</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
-<section id="testimonials">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Client words</span>
-      <h2>What clients have said on Upwork.</h2>
+<section class="reviews" id="testimonials" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="reviews__head">
+      <h2 id="reviews-title">What clients have said on Upwork.</h2>
+      <div class="tst-controls">
+        <button type="button" class="tst-nav tst-prev" aria-label="Previous testimonials" aria-controls="tst-viewport">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <span class="tst-counter" id="tst-counter" aria-live="polite">1 / 6</span>
+        <button type="button" class="tst-nav tst-next" aria-label="Next testimonials" aria-controls="tst-viewport">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
     </div>
-    <div class="tst-carousel reveal">
-      <button type="button" class="tst-nav tst-prev" aria-label="Previous testimonials">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <div class="tst-viewport" id="tst-viewport">
+    <div class="tst-carousel">
+      <div class="tst-viewport" id="tst-viewport" tabindex="0" aria-label="Upwork reviews, scroll sideways for more">
         <div class="tst-track" id="tst-track">
           <div class="tst">
             <p class="q">Omari was exceptional on collaborating on this project. He was able to organize and create systems to organize data. He is very knowledgeable and very professional. He always made himself available for any questions, and also met deadlines. I would work with Omari again.</p>
@@ -259,11 +295,11 @@
             <div class="by"><div><div class="nm">Google Sheets multi sheet integration</div><div class="role">Verified Upwork client</div></div></div>
           </div>
           <div class="tst">
-            <p class="q">Omari was great to work with. He's smart and understood what I needed.</p>
+            <p class="q">Omari was great to work with. He’s smart and understood what I needed.</p>
             <div class="by"><div><div class="nm">Budget template</div><div class="role">Verified Upwork client</div></div></div>
           </div>
           <div class="tst">
-            <p class="q">I had a great experience working with Omari on an Excel project. He quickly understood what I needed, delivered exactly what I asked for, and was professional and easy to communicate with throughout. If you're looking for someone skilled in Excel, I highly recommend working with him. I'll definitely be reaching out to Omari again for future projects!</p>
+            <p class="q">I had a great experience working with Omari on an Excel project. He quickly understood what I needed, delivered exactly what I asked for, and was professional and easy to communicate with throughout. If you’re looking for someone skilled in Excel, I highly recommend working with him. I’ll definitely be reaching out to Omari again for future projects!</p>
             <div class="by"><div><div class="nm">Labor efficiency project</div><div class="role">Verified Upwork client</div></div></div>
           </div>
           <div class="tst">
@@ -272,103 +308,79 @@
           </div>
         </div>
       </div>
-      <button type="button" class="tst-nav tst-next" aria-label="Next testimonials">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
     </div>
-    <p class="tst-counter-wrap reveal"><span class="tst-counter" id="tst-counter">1 / 1</span></p>
   </div>
 </section>
 
-
-<!-- CTA -->
-<section class="cta-band">
-  <div class="wrap">
-    <div class="cta-box reveal">
-      <div class="cgrid"></div>
-      <div class="inner">
-        <h2>Got a report that takes too long every month?</h2>
-        <p>Tell me what it does and where the numbers come from. I'll come back with what I'd change and a fixed price.</p>
-        <div class="cta-actions">
-          <a class="btn btn-primary" href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Hire on Upwork <span class="btn-arrow">&rarr;</span></a>
-          <a class="btn btn-ghost" href="mailto:Omari@timmermaninsight.com?subject=Project%20inquiry">Email me</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/omari-timmerman-9a36b9190" target="_blank" rel="noopener">Connect on LinkedIn</a>
-        </div>
-        <p class="cta-note">Hire through Upwork for escrow protection, or email me for repeat or off platform work.</p>
-      </div>
+<section class="close" id="contact" aria-labelledby="contact-title">
+  <div class="container close__grid">
+    <div class="close__body">
+      <h2 id="contact-title">Got a report that takes too long every month?</h2>
+      <p class="lead">Tell me what it does and where the numbers come from. I’ll come back with what I’d change and a fixed price.</p>
     </div>
+    <div class="close__actions">
+      <a class="btn btn-primary" href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Hire on Upwork</a>
+      <a class="btn btn-ghost" href="mailto:Omari@timmermaninsight.com?subject=Project%20inquiry">Email me</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/omari-timmerman-9a36b9190" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+    <p class="close__note">Hire through Upwork for escrow protection, or email me for repeat or off platform work.</p>
   </div>
 </section>
 
 </main>
 
-<!-- FOOTER -->
-<footer>
-  <div class="wrap foot-inner">
-    <div>
-      <div class="foot-brand"><span class="mark mark--foot">OT</span> Omari Timmerman</div>
-      <div class="foot-meta" style="margin-top:8px">FP&amp;A &amp; Spreadsheet Automation</div>
+<footer class="site-footer site-footer--band">
+  <div class="container foot-grid">
+    <div class="foot-about">
+      <a href="index.html" class="foot-brand" aria-label="Omari Timmerman, home"><span class="mark mark--foot" aria-hidden="true">OT</span> Omari Timmerman</a>
+      <p class="foot-meta">FP&amp;A &amp; Spreadsheet Automation</p>
     </div>
-    <nav class="foot-links">
-      <a href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Upwork</a>
-      <a href="https://www.linkedin.com/in/omari-timmerman-9a36b9190" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:Omari@timmermaninsight.com">Email</a>
+    <nav class="foot-col foot-col--wide" aria-label="Sample builds">
+      <p class="foot-head">Sample builds</p>
+      <ul>
+          <li><a href="operational-finance-control.html">Operational Finance Control Tower</a></li>
+          <li><a href="job-costing.html">Job Costing and Profitability Tracker</a></li>
+          <li><a href="pharmacray.html">PharmaCray Retail Pharmacy Analytics</a></li>
+          <li><a href="multifamily-value-add.html">Multifamily Value Add Acquisition Model</a></li>
+          <li><a href="saas-model.html">3 Statement SaaS Financial Model</a></li>
+          <li><a href="budget-vs-actuals.html">Budget vs Actuals Tracker</a></li>
+          <li><a href="automated-report-system.html">Automated Monthly Report System</a></li>
+      </ul>
     </nav>
-    <div class="foot-meta">&copy; 2026 Omari Timmerman</div>
+    <nav class="foot-col" aria-label="More work">
+      <p class="foot-head">More</p>
+      <ul>
+          <li><a href="work.html">All work</a></li>
+          <li><a href="capabilities-deck.html">Capabilities deck</a></li>
+          <li><a href="job-costing-deck.html">Job Costing deck</a></li>
+          <li><a href="builds/multifamily-memorandum/">Investment memo</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col foot-links" aria-label="Contact">
+      <p class="foot-head">Contact</p>
+      <ul>
+          <li><a href="https://www.upwork.com/freelancers/omaritimmerman" target="_blank" rel="noopener">Upwork</a></li>
+          <li><a href="https://www.linkedin.com/in/omari-timmerman-9a36b9190" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:Omari@timmermaninsight.com">Email</a></li>
+      </ul>
+    </nav>
+    <div class="foot-legal foot-meta"><span>&copy; 2026 Omari Timmerman</span><span>Omari@timmermaninsight.com</span></div>
   </div>
 </footer>
 
-<script src="theme.js?v=20261119b"></script>
-<script src="reveal.js?v=20261119b"></script>
-<script src="works.js?v=20261119b"></script>
-<script src="works-render.js?v=20261119b"></script>
-<script src="testimonials.js?v=20261119b"></script>
+<script src="theme.js?v=20261128c"></script>
+<script src="reveal.js?v=20261128c"></script>
+<script src="testimonials.js?v=20261128c"></script>
+<script src="home.js?v=20261128c"></script>
 <script>
-  renderFeaturedWorks(document.getElementById('featured-work'));
   initTestimonialCarousel();
 
   var nav = document.getElementById('nav');
   window.addEventListener('scroll', function(){
-    if(window.scrollY > 8){ nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
+    nav.classList.toggle('scrolled', window.scrollY > 8);
   }, {passive:true});
 
   initReveal(document);
-
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function runCount(el){
-    var target = parseFloat(el.getAttribute('data-target'));
-    var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
-    var suffix = el.getAttribute('data-suffix') || '';
-    if(reduce){ el.textContent = target.toFixed(dec) + suffix; return; }
-    var start = null, dur = 1300;
-    function step(ts){
-      if(!start) start = ts;
-      var p = Math.min((ts - start)/dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = (target * eased).toFixed(dec) + suffix;
-      if(p < 1) requestAnimationFrame(step);
-      else el.textContent = target.toFixed(dec) + suffix;
-    }
-    requestAnimationFrame(step);
-  }
-  var counts = document.querySelectorAll('.count');
-  if('IntersectionObserver' in window){
-    // The real numbers ship in the HTML (for previews, crawlers and no-JS);
-    // they reset to zero only when the count-up animation is going to run.
-    if(!reduce){
-      counts.forEach(function(el){
-        var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
-        el.textContent = (0).toFixed(dec) + (el.getAttribute('data-suffix') || '');
-      });
-    }
-    var io2 = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ runCount(e.target); io2.unobserve(e.target); } });
-    }, {threshold:.5});
-    counts.forEach(function(el){ io2.observe(el); });
-  } else {
-    counts.forEach(runCount);
-  }
-
 </script>
 </body>
 </html>
