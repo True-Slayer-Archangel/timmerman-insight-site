@@ -64,16 +64,16 @@ var works = [
     howto: {
       video: 'assets/operational-finance-control/how-to-use.mp4',
       poster: 'assets/operational-finance-control/how-to-use-poster.webp',
-      length: '2:42',
+      length: '2:47',
       chapters: [
         [0, 'What it shows'],
-        [24, 'Assumptions'],
-        [36, 'Step 1: paste the data'],
-        [56.1, 'Step 2: fill in the dates'],
-        [72.3, 'Step 3: new campaigns'],
-        [83.4, 'Step 4: as of date and Checks'],
-        [99.9, 'Step 5: the Dashboard'],
-        [134.4, 'Cash and Forecast']
+        [29.7, 'Assumptions'],
+        [41.7, 'Step 1: paste the data'],
+        [61.8, 'Step 2: fill in the dates'],
+        [78, 'Step 3: new campaigns'],
+        [89.1, 'Step 4: as of date and Checks'],
+        [105.6, 'Step 5: the Dashboard'],
+        [140.1, 'Cash and Forecast']
       ]
     },
     href: 'operational-finance-control.html',
@@ -90,17 +90,17 @@ var works = [
     howto: {
       video: 'assets/job-costing/how-to-use.mp4',
       poster: 'assets/job-costing/how-to-use-poster.webp',
-      length: '2:59',
+      length: '3:05',
       chapters: [
         [0, 'What it shows'],
-        [25.2, 'Assumptions and Mappings'],
-        [43.5, 'Step 1: paste the job export'],
-        [58.8, 'Step 2: paste the invoice and cost exports'],
-        [74.1, 'Step 3: as of date'],
-        [85.2, 'Step 4: Checks'],
-        [101.1, 'Step 5: the Dashboard'],
-        [138, 'WIP actions and Job Detail'],
-        [158.1, 'Profitability']
+        [30.9, 'Assumptions and Mappings'],
+        [49.2, 'Step 1: paste the job export'],
+        [64.5, 'Step 2: paste the invoice and cost exports'],
+        [79.8, 'Step 3: as of date'],
+        [90.9, 'Step 4: Checks'],
+        [106.8, 'Step 5: the Dashboard'],
+        [143.7, 'WIP actions and Job Detail'],
+        [163.8, 'Profitability']
       ]
     },
     href: 'job-costing.html',
@@ -152,16 +152,16 @@ var works = [
     howto: {
       video: 'assets/budget-vs-actuals/how-to-use.mp4',
       poster: 'assets/budget-vs-actuals/how-to-use-poster.webp',
-      length: '2:32',
+      length: '2:38',
       chapters: [
         [0, 'What it shows'],
-        [26.1, 'Assumptions and Mappings'],
-        [42.3, 'Step 1: paste the GL export'],
-        [60.6, 'Step 2: update the budget'],
-        [71.1, 'Step 3: as of date'],
-        [79.8, 'Step 4: Checks'],
-        [95.4, 'Step 5: the Dashboard'],
-        [126.6, 'Variance and Department Detail']
+        [31.8, 'Assumptions and Mappings'],
+        [48, 'Step 1: paste the GL export'],
+        [66.3, 'Step 2: update the budget'],
+        [76.8, 'Step 3: as of date'],
+        [85.5, 'Step 4: Checks'],
+        [101.1, 'Step 5: the Dashboard'],
+        [132.3, 'Variance and Department Detail']
       ]
     },
     href: 'budget-vs-actuals.html',
