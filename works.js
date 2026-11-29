@@ -113,6 +113,22 @@ var works = [
     title: 'PharmaCray Retail Pharmacy Analytics',
     category: 'dashboard',
     image: 'assets/pharmacray/cover.webp',
+    howto: {
+      video: 'assets/pharmacray/how-to-use.mp4',
+      poster: 'assets/pharmacray/how-to-use-poster.webp',
+      length: '2:47',
+      chapters: [
+        [0, 'What it shows'],
+        [30, 'Assumptions'],
+        [47.7, 'Step 1: paste the claims'],
+        [69.6, 'Step 2: Front Store and Labor'],
+        [79.2, 'Step 3: the stock count'],
+        [87.6, 'Step 4: Patients'],
+        [99, 'Step 5: as of date and Checks'],
+        [118.8, 'The Scorecard'],
+        [139.2, 'Reimbursement']
+      ]
+    },
     href: 'pharmacray.html',
     blurb: 'Built for an independent pharmacy. Pick a month and it scores twenty measures against target, from net margin after DIR to star adherence, then shows what each PBM really pays, when the counter is busiest, what to reorder, and which patients to call. 25 checks run underneath.',
     tags: ['Excel', 'Google Sheets', 'Pharmacy KPIs', 'DIR and reimbursement'],

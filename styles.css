@@ -16,8 +16,8 @@
 /* Hallmark · answered F18 · every slot already holds the owner's own files (workbook crops, deck slides, his portrait), and the app-demo slot holds a built sample a screen recording will replace, so no slot script is loaded */
 /* Hallmark · hero-review: in-thread · fix · 1 finding · 1 resolved (the preview crop kept the dashboard's margin) */
 /* Hallmark · finish-review: in-thread · fix · 4 findings · 2 resolved 2 to the owner · gap: none · resolved: the "View all work" link under the index and the Upwork trust line in the hero, both kept from the old page · to the owner: the walkthrough video's poster frame is still in the old reel look; on a touch screen the preview shows the first build, and tapping a row opens that build */
-@import url("./tokens.css?v=20261129a");
-@import url("./base.css?v=20261129a");
+@import url("./tokens.css?v=20261129b");
+@import url("./base.css?v=20261129b");
 
 /* ===== Page ===== */
 html { scroll-padding-top: calc(var(--nav-height) + var(--bar-height) + var(--space-md)); }
@@ -392,9 +392,11 @@ main { display: block; }
 .lightbox__close:hover { background: var(--color-paper-2); }
 .lightbox__close:active { transform: translateY(1px); }
 .lightbox__close:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.howto-dialog { width: min(1100px, 100% - 2 * var(--space-md)); max-width: none; max-height: calc(100dvh - 2 * var(--space-md)); padding: 0; border: 0; border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); }
+/* The width is also capped by the screen height, so the whole 16:9 video (with its controls) fits under the head
+   on a short screen, such as a phone held sideways. --howto-head is the close button's height. */
+.howto-dialog { --howto-edge: var(--space-md); --howto-pad: var(--space-lg); --howto-gap: var(--space-md); --howto-head: 44px; width: min(1100px, 100% - 2 * var(--howto-edge), (100dvh - 2 * var(--howto-edge) - 2 * var(--howto-pad) - var(--howto-gap) - var(--howto-head)) * 16 / 9 + 2 * var(--howto-pad)); max-width: none; max-height: calc(100dvh - 2 * var(--howto-edge)); padding: 0; border: 0; border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); }
 .howto-dialog::backdrop { background: var(--color-scrim); }
-.howto-dialog__inner { display: grid; gap: var(--space-md); padding: var(--space-lg); }
+.howto-dialog__inner { display: grid; gap: var(--howto-gap); padding: var(--howto-pad); }
 .howto-dialog__head { display: flex; align-items: center; gap: var(--space-md); }
 .howto-dialog__title { font-size: var(--text-title); max-width: none; }
 .howto-dialog__len { margin-right: auto; font-size: var(--text-sm); color: var(--color-muted); }
@@ -493,8 +495,14 @@ main { display: block; }
   .stat, .stat:nth-child(4n + 1), .stat:nth-child(2n + 1) { padding-left: 0; padding-right: 0; border-left: 0; }
   .stat:nth-child(n + 2) { border-top: 1px solid var(--color-rule); }
   .chapters { grid-template-columns: minmax(0, 1fr); }
-  .howto-dialog__inner { padding: var(--space-md); }
+  .howto-dialog { --howto-pad: var(--space-md); }
   .howto-dialog__chapters { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-height: 500px) {
+  .howto-dialog { --howto-edge: var(--space-xs); --howto-pad: var(--space-sm); --howto-gap: var(--space-xs); }
+  .howto-dialog__head { gap: var(--space-sm); }
+  .howto-dialog__title { white-space: nowrap; }
+  .howto-dialog__len { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 @media (max-width: 345px) {
   .nav-inner { gap: var(--space-sm); }
