@@ -9,6 +9,10 @@
      list marked data-work-index in index.html): its tab and check counts, the
      question its preview answers, and a 1152 x 648 crop of its first view in
      assets/home/<id>.webp. The homepage no longer builds cards from this file.
+  5. Copy the structured data block (the JSON-LD script at the end of <head>)
+     from an existing build page, and change its URLs, name, description,
+     image, and keywords to match the new page. Add the page to the work
+     page's list in work.html's JSON-LD and to llms.txt as well.
 
   EXCEL APPS (category: 'apps')
   The "Excel Apps" filter stays hidden until the first app here has an image.
