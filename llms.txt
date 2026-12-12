@@ -1,0 +1,48 @@
+# Omari Timmerman (Timmerman Insight)
+
+> Omari Timmerman is a freelance FP&A and spreadsheet automation specialist. He builds financial models, dashboards, and reports in Excel and Google Sheets, with the checks built in. He is Top Rated Plus on Upwork, with more than 100 projects delivered.
+
+Most projects fall into 6 kinds:
+
+- FP&A dashboards that refresh from the client's own data, with variances and trends laid out for the monthly review.
+- Excel and Sheets automation with Power Query, VBA, and Apps Script, for the jobs redone every week.
+- Financial models: three statement models, SaaS forecasts, and scenarios that someone else can follow.
+- Budget vs actuals trackers that compare spend with plan as soon as the GL export lands.
+- Excel apps and custom tools with menus, forms, and buttons for quotes, invoices, or schedules.
+- AI assisted finance tools: sheets that call Claude or OpenAI to categorize transactions, draft commentary, or summarize a month.
+
+He also builds job site apps on AppSheet. Crews log daily reports, hours, materials, and photos on a phone, and each entry lands in a Google Sheet.
+
+Each build is made to be checked: inputs in one place, formulas you can follow, and a Checks tab that shows whether the numbers tie. Client work on the site is anonymized, and the rest uses sample data with fictional company names.
+
+## Site
+
+- [Home](https://timmermaninsight.com/): services, a narrated walkthrough of the Budget vs Actuals Tracker, client reviews from Upwork, and contact options.
+- [Job site apps](https://timmermaninsight.com/#apps): how a crew's daily report on a phone becomes a row in the Google Sheet.
+
+## Sample builds
+
+- [Operational Finance Control Tower](https://timmermaninsight.com/operational-finance-control.html): An Excel and Google Sheets cash control tower for a prepaid fulfillment business: available operating cash after client money and vendor bills, a month end picker, eight controls, a three month forecast, and 24 built in checks.
+- [Job Costing and Profitability Tracker](https://timmermaninsight.com/job-costing.html): An Excel and Google Sheets job costing workbook with a full WIP schedule, margin by job, receivables aging, a filtered dashboard, and 30 built in checks.
+- [PharmaCray Retail Pharmacy Analytics](https://timmermaninsight.com/pharmacray.html): A retail pharmacy scorecard in Excel and Google Sheets: twenty measures against their targets for any month, net margin after DIR by PBM, workflow and turnaround, inventory, star adherence, the patients to call, and 25 built in checks.
+- [Multifamily Value Add Acquisition Model](https://timmermaninsight.com/multifamily-value-add.html): A thirteen tab Excel model, with a Google Sheets version, that underwrites a 100 unit value add apartment deal one unit at a time: a renovation queue that follows lease expirations, monthly cash flow, debt sized like a lender, sensitivity grids, and an LP and GP waterfall.
+- [3 Statement SaaS Financial Model](https://timmermaninsight.com/saas-model.html): A fifteen tab Excel model, with a Google Sheets version, that plans a SaaS company month by month from its books: self serve and sales led ARR from their drivers, three linked statements, three scenarios at once, and a driver tree for ARR.
+- [Budget vs Actuals Tracker](https://timmermaninsight.com/budget-vs-actuals.html): An Excel and Google Sheets budget vs actuals workbook: spend against plan for every department and category, a full year outlook, a filtered dashboard, and 26 built in checks.
+- [Automated Monthly Report System](https://timmermaninsight.com/automated-report-system.html): A one page monthly revenue report in Google Sheets, with an Excel version, that builds itself from a sales ledger, writes its own headline, runs 15 checks, and emails itself as a PDF on a schedule.
+
+## Decks and memos
+
+- [Capabilities and portfolio deck](https://timmermaninsight.com/capabilities-deck.html): A twenty slide capabilities deck by Omari Timmerman: dashboards, financial models, and spreadsheet automation in Excel and Google Sheets, with a Budget vs Actuals case study.
+- [Job Costing case study](https://timmermaninsight.com/job-costing-deck.html): A fourteen slide walkthrough of how scattered accounting data became job level profit, with all names removed.
+- [Alder Court Apartments investment memo](https://timmermaninsight.com/builds/multifamily-memorandum/): A sample investment memo for a 100 unit value add apartment deal, built on the Multifamily Value Add Acquisition Model: the plan, NOI, financing, returns, sensitivity, and exit.
+
+## Contact
+
+- [Hire on Upwork](https://www.upwork.com/freelancers/omaritimmerman): hire through Upwork for escrow protection.
+- [Email](mailto:Omari@timmermaninsight.com): for repeat or off platform work.
+- [LinkedIn](https://www.linkedin.com/in/omari-timmerman-9a36b9190): Omari Timmerman's profile.
+
+## Optional
+
+- [Selected work](https://timmermaninsight.com/work.html): all 10 pieces in one gallery, with filters by type.
+- [Capabilities deck as a web page](https://timmermaninsight.com/capabilities.html): the same 20 slides as an HTML page.
