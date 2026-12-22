@@ -1,10 +1,9 @@
 /* Homepage contact form.
-   With FORM_KEY empty, Send opens the visitor's email app with the message filled in.
-   To have the form send by itself, paste a Web3Forms access key between the quotes
-   (web3forms.com, free, made with the inbox that should receive the messages).
-   The key is public by design. Without script, the form posts to the mailto address. */
+   Send posts the message to Web3Forms, which emails it to the inbox the key was made with.
+   The key is public by design. With FORM_KEY empty, Send opens the visitor's email app
+   with the message filled in. Without script, the form posts straight to Web3Forms. */
 (function initContactForm() {
-  var FORM_KEY = '';
+  var FORM_KEY = '13da2bab-ce63-4ac0-a46b-0caef2af09cb';
   var TO = 'Omari@timmermaninsight.com';
   var form = document.querySelector('[data-contact-form]');
   if (!form) return;
