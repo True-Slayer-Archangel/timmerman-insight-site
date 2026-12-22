@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2300536E'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EOT%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261221a">
+<link rel="stylesheet" href="styles.css?v=20261221b">
 <!-- Structured data (schema.org JSON-LD). Made from this page's own text and images: update it when the page changes. -->
 <script type="application/ld+json">
 {
@@ -196,10 +196,43 @@
     <div class="container build-body">
       <h2 class="build-about__head" id="spec-heading">What is inside</h2>
       <div class="build-desc">
-        <p>Three exports go in: the job list, invoice lines, and one cost feed that combines bills, purchase orders, expenses, and labor. Mapping tables send every vendor, item, and account to the right cost bucket and revenue category, so a new spelling in next month’s export gets one new row instead of a broken formula. From there the workbook builds a WIP schedule on the cost to cost method, with percent complete, earned revenue, over and under billing, open and aged receivables, and projected margin for every job, plus an Action column that says what to do next: invoice, collect, or re-estimate.</p>
-        <p>The Dashboard filters by service line and state and leads with six tiles, each with a comparison rather than a bare number: projected margin against target, billed to date, earned but not invoiced, open receivables, jobs over estimate, and backlog to earn. Job Detail opens one job’s budget by cost bucket, its month by month progress, and every cost and invoice line behind it. Profitability, Monthly, Cash and AR, and Cost Mix cover margin by service line, job size, and state, billing and collections by month, receivables aging with a chase list, and spend by vendor group and cost code.</p>
-        <p>A Checks tab runs 30 tests on every refresh: reconciliations that must read zero, data quality counts for unknown jobs, vendors, and accounts, coverage tests that every new item reaches the views, and capacity warnings before an input table fills up. Every failure says where to look. Start Here explains how each number is worked out, the five step monthly refresh, and an optional Power Query load. Every cell uses a named cell style, so inputs, formulas, links, and checks look the same on every tab.</p>
-        <p>Figures in this sample are real: contract, cost, invoice, and payment amounts come from a job costing export with client, property, vendor, and team names removed. The export carried no estimates, so each job’s estimate defaults to the 60% target margin until a real one is typed in. The <a href="job-costing-deck.html">case study deck</a> walks through how the scattered accounting data became job level profit.</p>
+        <h3>What goes in</h3>
+        <p>Three exports go in: the job list, invoice lines, and one cost feed that combines bills, purchase orders, expenses, and labor.</p>
+        <p>Mapping tables send every vendor, item, and account to the right cost bucket and revenue category. A new spelling in next month’s export gets one new row instead of a broken formula.</p>
+        <h3>What it works out</h3>
+        <p>The workbook builds a WIP (work in progress) schedule on the cost to cost method. Every job gets its percent complete, earned revenue, over and under billing, open and aged receivables, and projected margin.</p>
+        <p>An Action column says what to do next: invoice, collect, or re-estimate.</p>
+        <h3>What the Dashboard answers</h3>
+        <p>The Dashboard filters by service line and state. It leads with six tiles, each with a comparison rather than a bare number:</p>
+        <ul>
+          <li>Projected margin against target</li>
+          <li>Billed to date</li>
+          <li>Earned but not invoiced</li>
+          <li>Open receivables</li>
+          <li>Jobs over estimate</li>
+          <li>Backlog to earn</li>
+        </ul>
+        <h3>The other tabs</h3>
+        <ul>
+          <li><strong>Job Detail:</strong> one job’s budget by cost bucket, its month by month progress, and every cost and invoice line behind it.</li>
+          <li><strong>Profitability:</strong> margin by service line, job size, and state.</li>
+          <li><strong>Monthly:</strong> billing and collections by month.</li>
+          <li><strong>Cash and AR:</strong> receivables aging with a chase list.</li>
+          <li><strong>Cost Mix:</strong> spend by vendor group and cost code.</li>
+        </ul>
+        <h3>The checks</h3>
+        <p>A Checks tab runs 30 tests on every refresh:</p>
+        <ul>
+          <li>Reconciliations that must read zero</li>
+          <li>Data quality counts for unknown jobs, vendors, and accounts</li>
+          <li>Coverage tests that every new item reaches the views</li>
+          <li>Capacity warnings before an input table fills up</li>
+        </ul>
+        <p>Every failure says where to look.</p>
+        <p>Start Here explains how each number is worked out, the five step monthly refresh, and an optional Power Query load. Every cell uses a named cell style, so inputs, formulas, links, and checks look the same on every tab.</p>
+        <h3>About the sample</h3>
+        <p>Figures in this sample are real. Contract, cost, invoice, and payment amounts come from a job costing export with client, property, vendor, and team names removed.</p>
+        <p>The export carried no estimates, so each job’s estimate defaults to the 60% target margin until a real one is typed in. The <a href="job-costing-deck.html">case study deck</a> walks through how the scattered accounting data became job level profit.</p>
       </div>
       <section class="rail-block rail-spec" aria-labelledby="spec-heading">
         <dl class="spec-card" id="spec-card"></dl>

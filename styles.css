@@ -378,6 +378,10 @@ main { display: block; }
 .build-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); align-items: start; }
 .build-desc { grid-column: 1 / span 7; display: grid; gap: var(--space-lg); }
 .build-desc p { max-width: 66ch; color: var(--color-ink); line-height: 1.65; }
+.build-desc h3 { margin-top: var(--space-md); font: 700 var(--text-lg)/1.3 var(--font-display); }
+.build-desc h3:first-child { margin-top: 0; }
+.build-desc ul { display: grid; gap: var(--space-xs); max-width: 66ch; margin: 0; padding-left: 1.2em; line-height: 1.55; }
+.build-desc li::marker { color: var(--color-muted); }
 .build-body .rail-spec { position: sticky; top: calc(var(--nav-height) + var(--bar-height) + var(--space-lg)); }
 .build-viewer--deck + .build-about .rail-spec { grid-column: 1 / -1; position: static; }
 .build-viewer--deck + .build-about .spec-card { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--gap-columns); }
