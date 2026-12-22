@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2300536E'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EOT%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261221a">
+<link rel="stylesheet" href="styles.css?v=20261221b">
 <!-- Structured data (schema.org JSON-LD). Made from this page's own text and images: update it when the page changes. -->
 <script type="application/ld+json">
 {
@@ -225,10 +225,21 @@
     <div class="container build-body">
       <h2 class="build-about__head" id="spec-heading">What is inside</h2>
       <div class="build-desc">
-        <p>The sample is Northwind Trading Co., a fictional company with four sales regions, three products, and eight sales reps. Its Sales Ledger holds 1,001 orders from January 2025 to June 2026, and Targets holds a target for each region and month. Settings names the report month, and everything else follows from it: the month before, the same month a year earlier, the year to date, and the thirteen months on the chart.</p>
-        <p>The Report tab is the page itself, laid out as a sheet of paper: a masthead, a headline, five figures in a ruled band, four sentences of commentary, thirteen months against target, and tables by region, product, sales rep, and what moved. Every figure is a formula over the ledger, and so is every sentence, so the page for a new month is written the moment the month changes. Beside the page sit the delivery status and the email that carries it.</p>
-        <p>In the Google Sheets edition a script does the sending. On the day and hour set on Settings it moves the report month forward, tests the checks, and emails the recipients the commentary with the page attached as a one page PDF. If a check fails, nothing goes to the recipients: the owner gets the reason, and the Run Log records the send as held. A Report menu sends a test to the owner, sends the report on demand, and turns the schedule on or off.</p>
-        <p>Fifteen checks sit between the ledger and a send: the regions, products, and sales reps must add up to the ledger, every row must match the lists, and the month must have data and a target. The Run Log keeps the revenue each report went out with and shows when the ledger has changed since, as it has here for February, where a credit note was booked after the report went out. Northwind Trading Co. is fictional and every figure is illustrative.</p>
+        <h3>What goes in</h3>
+        <p>The sample is Northwind Trading Co., a fictional company with four sales regions, three products, and eight sales reps. Its Sales Ledger holds 1,001 orders from January 2025 to June 2026, and Targets holds a target for each region and month.</p>
+        <p>Settings names the report month, and everything else follows from it: the month before, the same month a year earlier, the year to date, and the thirteen months on the chart.</p>
+        <h3>The report page</h3>
+        <p>The Report tab is the page itself, laid out as a sheet of paper: a masthead, a headline, five figures in a ruled band, four sentences of commentary, thirteen months against target, and tables by region, product, sales rep, and what moved.</p>
+        <p>Every figure is a formula over the ledger, and so is every sentence. So the page for a new month is written the moment the month changes. Beside the page sit the delivery status and the email that carries it.</p>
+        <h3>How it sends</h3>
+        <p>In the Google Sheets edition a script does the sending. On the day and hour set on Settings it moves the report month forward, tests the checks, and emails the recipients the commentary with the page attached as a one page PDF.</p>
+        <p>If a check fails, nothing goes to the recipients. The owner gets the reason, and the Run Log records the send as held.</p>
+        <p>A Report menu sends a test to the owner, sends the report on demand, and turns the schedule on or off.</p>
+        <h3>The checks</h3>
+        <p>Fifteen checks sit between the ledger and a send. The regions, products, and sales reps must add up to the ledger, every row must match the lists, and the month must have data and a target.</p>
+        <p>The Run Log keeps the revenue each report went out with and shows when the ledger has changed since. It has here for February, where a credit note was booked after the report went out.</p>
+        <h3>About the sample</h3>
+        <p>Northwind Trading Co. is fictional and every figure is illustrative.</p>
       </div>
       <section class="rail-block rail-spec" aria-labelledby="spec-heading">
         <dl class="spec-card" id="spec-card"></dl>

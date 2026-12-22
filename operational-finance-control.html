@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2300536E'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EOT%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261221a">
+<link rel="stylesheet" href="styles.css?v=20261221b">
 <!-- Structured data (schema.org JSON-LD). Made from this page's own text and images: update it when the page changes. -->
 <script type="application/ld+json">
 {
@@ -196,10 +196,38 @@
     <div class="container build-body">
       <h2 class="build-about__head" id="spec-heading">What is inside</h2>
       <div class="build-desc">
-        <p>This build models a recruitment advertising agency. Clients prepay campaign budgets, the agency keeps a contracted margin, and the rest passes through to job board vendors such as Indeed and ZipRecruiter, who invoice weeks later or get charged to the company card. So the bank balance always looks better than the cash the business can use. Four inputs go in, one row per booking, client payment, vendor line, and expense, and every status, paid, on card, invoiced, or not yet invoiced, is worked out from the dates against the as of date.</p>
-        <p>The Dashboard leads with available operating cash: cash in bank less the client money held for work not yet delivered, vendor invoices to pay, spend delivered but not yet invoiced, the card balance, and unpaid expenses. A bridge shows each step down from the bank balance, and eight controls mark Clear, Watch, or Act, each with what it’s based on: the minimum reserve, client money covered by cash, runway, operating margin, vendor invoices past the terms, invoices not yet received, the card balance, and clients behind on payment. A picker winds every figure on the page back to any month end, and a stacked chart shows where the cash sat each month, with the three forecast months after it.</p>
-        <p>Cash rebuilds the position at every month end, the cash flow behind it, and the vendor items still to pay, oldest first, each with what to do. Campaigns shows client money held and the true margin after card fees and overage spend, Vendors shows what is owed and how fast it gets paid, Monthly sets profit and loss beside cash, and Forecast runs three months from the open budgets, new bookings, and five drivers. A Checks tab runs 24 tests on every refresh, from reconciliations that must read zero, such as available cash equals opening cash plus operating income less what clients owe, to data quality counts and capacity warnings, and every failure says where to look.</p>
-        <p>Meridian Talent Acquisition is a fictional agency and every figure in this sample is illustrative. The year starts in January 2026 and the figures run through June, when $197,025 of the $399,452 in the bank is free to use. Set the as of date back and every view shows the business as it stood then.</p>
+        <h3>The problem</h3>
+        <p>This build models a recruitment advertising agency. Clients prepay campaign budgets, the agency keeps a contracted margin, and the rest passes through to job board vendors such as Indeed and ZipRecruiter.</p>
+        <p>Those vendors invoice weeks later or get charged to the company card. So the bank balance always looks better than the cash the business can use.</p>
+        <h3>What goes in</h3>
+        <p>Four inputs go in, with one row per booking, client payment, vendor line, and expense. Every status (paid, on card, invoiced, or not yet invoiced) is worked out from the dates against the as of date.</p>
+        <h3>What the Dashboard answers</h3>
+        <p>The Dashboard leads with available operating cash. That is cash in bank less the client money held for work not yet delivered, vendor invoices to pay, spend delivered but not yet invoiced, the card balance, and unpaid expenses. A bridge shows each step down from the bank balance.</p>
+        <p>Eight controls mark Clear, Watch, or Act, each with what it’s based on:</p>
+        <ul>
+          <li>The minimum reserve</li>
+          <li>Client money covered by cash</li>
+          <li>Runway</li>
+          <li>Operating margin</li>
+          <li>Vendor invoices past the terms</li>
+          <li>Invoices not yet received</li>
+          <li>The card balance</li>
+          <li>Clients behind on payment</li>
+        </ul>
+        <p>A picker winds every figure on the page back to any month end. A stacked chart shows where the cash sat each month, with the three forecast months after it.</p>
+        <h3>The other tabs</h3>
+        <ul>
+          <li><strong>Cash:</strong> the position at every month end, the cash flow behind it, and the vendor items still to pay, oldest first, each with what to do.</li>
+          <li><strong>Campaigns:</strong> client money held and the true margin after card fees and overage spend.</li>
+          <li><strong>Vendors:</strong> what is owed and how fast it gets paid.</li>
+          <li><strong>Monthly:</strong> profit and loss beside cash.</li>
+          <li><strong>Forecast:</strong> three months from the open budgets, new bookings, and five drivers.</li>
+        </ul>
+        <h3>The checks</h3>
+        <p>A Checks tab runs 24 tests on every refresh. Some are reconciliations that must read zero, such as available cash equals opening cash plus operating income less what clients owe. Others are data quality counts and capacity warnings. Every failure says where to look.</p>
+        <h3>About the sample</h3>
+        <p>Meridian Talent Acquisition is a fictional agency and every figure in this sample is illustrative.</p>
+        <p>The year starts in January 2026 and the figures run through June, when $197,025 of the $399,452 in the bank is free to use. Set the as of date back and every view shows the business as it stood then.</p>
       </div>
       <section class="rail-block rail-spec" aria-labelledby="spec-heading">
         <dl class="spec-card" id="spec-card"></dl>

@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2300536E'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EOT%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261221a">
+<link rel="stylesheet" href="styles.css?v=20261221b">
 <!-- Structured data (schema.org JSON-LD). Made from this page's own text and images: update it when the page changes. -->
 <script type="application/ld+json">
 {
@@ -196,10 +196,34 @@
     <div class="container build-body">
       <h2 class="build-about__head" id="spec-heading">What is inside</h2>
       <div class="build-desc">
-        <p>PharmaCray models an independent retail pharmacy. Five inputs go in: claims from the pharmacy system, one row per script sent to a PBM, the daily till summary, timesheet hours, the stock count, and the monthly adherence report. Every claim’s status, picked up, in the bin, returned to stock, or rejected, is worked out from its dates against the as of date, and a script counts as revenue only once it’s picked up. Net margin then takes off the drug cost and the DIR each PBM claws back later.</p>
-        <p>The Scorecard puts twenty measures in four equal panels: reimbursement and margin, workflow and front store, inventory and purchasing, and patients and adherence. Each shows the month in view against its aim, a Clear, Watch, or Act status, the change on the month before in words, and a trend over the last 13 weeks, or over the last three adherence reports. A month picker drives every view, and a line at the top names what to act on first.</p>
-        <p>Reimbursement breaks the month down by PBM: revenue, drug cost, DIR, net margin a script, rejections, brand claims underwater after DIR, and what each PBM still owes, with a weekly chart of margin and DIR and the drugs that lost the most. Workflow shows scripts a pharmacist hour and turnaround by week, a heatmap of the busy hours, and front store sales by category. Inventory covers stock value and turns by class, dead stock, lines to reorder, and the preferred wholesaler. Adherence shows each star measure as the share of patients at a PDC of 80% or more, MedSync patients against the rest, how new patients start, and the patients to call, lowest PDC first.</p>
-        <p>A Checks tab runs 25 tests on every refresh, from reconciliations that must read zero, such as net margin by PBM against the month’s net margin, to data quality counts like claims filled outside store hours, a PBM missing from Assumptions, or a day with fills and no labor row. PharmaCray Pharmacy is fictional and every figure is illustrative. The data runs from April to June 2026: in June, 12 of the 20 measures are clear, and brand claims underwater, turnaround, and statin adherence need action. Set the as of date back and every view shows the pharmacy as it stood then.</p>
+        <h3>What goes in</h3>
+        <p>PharmaCray models an independent retail pharmacy. Five inputs go in:</p>
+        <ul>
+          <li>Claims from the pharmacy system, one row per script sent to a PBM (pharmacy benefit manager)</li>
+          <li>The daily till summary</li>
+          <li>Timesheet hours</li>
+          <li>The stock count</li>
+          <li>The monthly adherence report</li>
+        </ul>
+        <p>Every claim’s status (picked up, in the bin, returned to stock, or rejected) is worked out from its dates against the as of date. A script counts as revenue only once it’s picked up.</p>
+        <p>Net margin then takes off the drug cost and the DIR each PBM claws back later.</p>
+        <h3>What the Scorecard answers</h3>
+        <p>The Scorecard puts twenty measures in four equal panels: reimbursement and margin, workflow and front store, inventory and purchasing, and patients and adherence.</p>
+        <p>Each measure shows the month in view against its aim, a Clear, Watch, or Act status, the change on the month before in words, and a trend. The trend covers the last 13 weeks, or the last three adherence reports.</p>
+        <p>A month picker drives every view, and a line at the top names what to act on first.</p>
+        <h3>The other tabs</h3>
+        <ul>
+          <li><strong>Reimbursement:</strong> the month by PBM: revenue, drug cost, DIR, net margin a script, rejections, brand claims underwater after DIR, and what each PBM still owes. It adds a weekly chart of margin and DIR and the drugs that lost the most.</li>
+          <li><strong>Workflow:</strong> scripts a pharmacist hour and turnaround by week, a heatmap of the busy hours, and front store sales by category.</li>
+          <li><strong>Inventory:</strong> stock value and turns by class, dead stock, lines to reorder, and the preferred wholesaler.</li>
+          <li><strong>Adherence:</strong> each star measure as the share of patients at a PDC of 80% or more, MedSync patients against the rest, how new patients start, and the patients to call, lowest PDC first.</li>
+        </ul>
+        <h3>The checks</h3>
+        <p>A Checks tab runs 25 tests on every refresh. Some are reconciliations that must read zero, such as net margin by PBM against the month’s net margin.</p>
+        <p>Others are data quality counts, like claims filled outside store hours, a PBM missing from Assumptions, or a day with fills and no labor row.</p>
+        <h3>About the sample</h3>
+        <p>PharmaCray Pharmacy is fictional and every figure is illustrative.</p>
+        <p>The data runs from April to June 2026. In June, 12 of the 20 measures are clear, and brand claims underwater, turnaround, and statin adherence need action. Set the as of date back and every view shows the pharmacy as it stood then.</p>
       </div>
       <section class="rail-block rail-spec" aria-labelledby="spec-heading">
         <dl class="spec-card" id="spec-card"></dl>

@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2300536E'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EOT%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261221a">
+<link rel="stylesheet" href="styles.css?v=20261221b">
 <!-- Structured data (schema.org JSON-LD). Made from this page's own text and images: update it when the page changes. -->
 <script type="application/ld+json">
 {
@@ -225,10 +225,26 @@
     <div class="container build-body">
       <h2 class="build-about__head" id="spec-heading">What is inside</h2>
       <div class="build-desc">
-        <p>The sample is Corvane Software, a fictional company that sells scheduling and invoicing software to HVAC and plumbing contractors two ways: self serve Starter and Pro plans paid monthly by card, and sales led Fleet contracts billed a year upfront. Eighteen months of actuals, January 2025 to June 2026, come from the books, the billing system’s subscription movements, and 189 contract terms. The plan runs month by month to December 2029 from the balances at the actuals date, and moving that date back makes it pick up from an earlier month end.</p>
-        <p>The Plan draws ARR at the end of the picked year as a tree: ARR a year earlier, plus new self serve and sales led ARR and expansion, less churn and downgrades, down to the drivers. Trials times trial to paid times new ARR per customer gives new self serve ARR, and ramped account executives times deals per AE times contract value gives new sales led ARR. Beside it, cash at every month end in all three scenarios against the cash floor, with the Series A as the step up, a runway table, and a five year summary.</p>
-        <p>New contracts come from the account executives on the hiring plan once they ramp. Contracts renew every 12 months at a renewal rate with a price uplift, so churn happens at renewal and annual billing builds deferred revenue. Payroll with January raises, hosting per customer, card fees, commissions, capital spending, a term loan, interest on cash, and tax with losses carried forward complete the three statements, and NRR and GRR come from the cohorts.</p>
-        <p>Base, Downside, and Upside run at once, so Scenarios shows them side by side and the one picked on the Plan feeds the statements, ARR, and Unit Economics. A Checks tab runs 21 tests, from the balance sheet in every month of every run to the books against the subscription and contract data, and data warnings on every row. Corvane Software is fictional and every figure is illustrative.</p>
+        <h3>The company</h3>
+        <p>The sample is Corvane Software, a fictional company that sells scheduling and invoicing software to HVAC and plumbing contractors. It sells two ways: self serve Starter and Pro plans paid monthly by card, and sales led Fleet contracts billed a year upfront.</p>
+        <h3>What goes in</h3>
+        <p>Eighteen months of actuals, January 2025 to June 2026, come from the books, the billing system’s subscription movements, and 189 contract terms.</p>
+        <p>The plan runs month by month to December 2029 from the balances at the actuals date. Moving that date back makes it pick up from an earlier month end.</p>
+        <h3>What the Plan answers</h3>
+        <p>The Plan draws ARR (annual recurring revenue) at the end of the picked year as a tree: ARR a year earlier, plus new self serve and sales led ARR and expansion, less churn and downgrades, down to the drivers.</p>
+        <ul>
+          <li><strong>New self serve ARR:</strong> trials times trial to paid times new ARR per customer.</li>
+          <li><strong>New sales led ARR:</strong> ramped account executives times deals per AE times contract value.</li>
+        </ul>
+        <p>Beside the tree sits cash at every month end in all three scenarios against the cash floor, with the Series A as the step up, a runway table, and a five year summary.</p>
+        <h3>How the numbers are built</h3>
+        <p>New contracts come from the account executives on the hiring plan once they ramp. Contracts renew every 12 months at a renewal rate with a price uplift, so churn happens at renewal and annual billing builds deferred revenue.</p>
+        <p>Payroll with January raises, hosting per customer, card fees, commissions, capital spending, a term loan, interest on cash, and tax with losses carried forward complete the three statements. NRR and GRR (net and gross revenue retention) come from the cohorts.</p>
+        <h3>Scenarios and checks</h3>
+        <p>Base, Downside, and Upside run at once, so Scenarios shows them side by side. The one picked on the Plan feeds the statements, ARR, and Unit Economics.</p>
+        <p>A Checks tab runs 21 tests. They range from the balance sheet in every month of every run to the books against the subscription and contract data, with data warnings on every row.</p>
+        <h3>About the sample</h3>
+        <p>Corvane Software is fictional and every figure is illustrative.</p>
       </div>
       <section class="rail-block rail-spec" aria-labelledby="spec-heading">
         <dl class="spec-card" id="spec-card"></dl>
