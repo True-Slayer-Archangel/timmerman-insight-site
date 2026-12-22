@@ -1,6 +1,6 @@
 # Omari Timmerman (Timmerman Insight)
 
-> Omari Timmerman is a freelance FP&A and spreadsheet automation specialist. He builds financial models, dashboards, and reports in Excel and Google Sheets, with the checks built in. He is Top Rated Plus on Upwork, with more than 100 projects delivered.
+> Omari Timmerman is a freelance FP&A and spreadsheet automation specialist. He builds financial models, dashboards, and reports in Excel and Google Sheets for finance teams and founders, with the checks built in. He is Top Rated Plus on Upwork, with more than 100 projects delivered.
 
 Most projects fall into 6 kinds:
 
@@ -11,7 +11,7 @@ Most projects fall into 6 kinds:
 - Excel apps and custom tools with menus, forms, and buttons for quotes, invoices, or schedules.
 - AI assisted finance tools: sheets that call Claude or OpenAI to categorize transactions, draft commentary, or summarize a month.
 
-He also builds job site apps on AppSheet. Crews log daily reports, hours, materials, and photos on a phone, and each entry lands in a Google Sheet.
+He also builds job site apps on AppSheet. Crews log daily reports, hours, materials, and photos on a phone, and each entry lands in the Google Sheet that job costing reads.
 
 Each build is made to be checked: inputs in one place, formulas you can follow, and a Checks tab that shows whether the numbers tie. Client work on the site is anonymized, and the rest uses sample data with fictional company names.
 
