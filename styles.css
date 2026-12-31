@@ -196,7 +196,7 @@ main { display: block; }
 .about__photo img { width: 100%; height: auto; border-radius: var(--radius-card); outline: 1px solid var(--color-shot-edge); outline-offset: -1px; }
 .about__text { grid-column: 6 / span 7; display: grid; gap: var(--space-lg); }
 .about__text p { color: var(--color-ink-2); max-width: 62ch; }
-.figures { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--color-rule); }
+.figures { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(max-content, 1fr); margin: 0; border-top: 1px solid var(--color-rule); }
 .figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-xs); padding: var(--space-lg) var(--space-lg) 0; border-left: 1px solid var(--color-rule); }
 .figures div:first-child { padding-left: 0; border-left: 0; }
 .figures div:last-child { padding-right: 0; }
@@ -441,6 +441,11 @@ main { display: block; }
 @media (max-width: 85rem) {
   .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 75rem) {
+  .app-sample { row-gap: var(--space-lg); }
+  .app-phone { grid-column: 1 / span 6; }
+  .app-sheet { grid-column: 1 / -1; }
+}
 @media (max-width: 70rem) {
   .build-nav .build-switcher-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .build-nav .build-switcher { min-width: 0; }
@@ -462,9 +467,7 @@ main { display: block; }
   .services__head { grid-column: 1 / -1; position: static; }
   .rows { grid-column: 1 / -1; }
   .apps__head h2, .apps__intro { grid-column: 1 / -1; }
-  .app-sample { padding: var(--space-lg); row-gap: var(--space-lg); }
-  .app-phone { grid-column: 1 / span 6; }
-  .app-sheet { grid-column: 1 / -1; }
+  .app-sample { padding: var(--space-lg); }
   .apps__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
   .about__photo { grid-column: 1 / span 5; }
   .about__text { grid-column: 1 / -1; }
@@ -497,6 +500,9 @@ main { display: block; }
   .preview-figure { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "shot shot" "label label" "howto zoom" "cap cap"; }
   .app-frame__howto { justify-self: start; }
 }
+@media (max-width: 44rem) {
+  .app-sheet th, .app-sheet td { padding-inline: var(--space-xs); }
+}
 @media (max-width: 40rem) {
   .nav .nav-cta > .btn-primary { display: none; }
   .view-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
@@ -505,7 +511,7 @@ main { display: block; }
   .app-sample { padding: var(--space-md); }
   .app-phone { grid-column: 1 / -1; }
   .app-sheet .is-wide { display: none; }
-  .app-sheet th, .app-sheet td { padding-inline: var(--space-xs); }
+  .app-sheet th.num { white-space: normal; }
   .apps__facts { grid-template-columns: minmax(0, 1fr); }
   .about__photo { grid-column: 1 / -1; max-width: 22rem; }
   .figures dd { font-size: var(--text-2xl); white-space: normal; }
@@ -526,6 +532,9 @@ main { display: block; }
   .howto-dialog__head { gap: var(--space-sm); }
   .howto-dialog__title { white-space: nowrap; }
   .howto-dialog__len { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 374px) {
+  .figures dd { font-size: var(--text-xl); }
 }
 @media (max-width: 345px) {
   .nav-inner { gap: var(--space-sm); }
